@@ -43,7 +43,7 @@
     "sourceYear": 2027,
     "sourceDocument": "08-registration.md",
     "sourceUrl": null,
-    "note": "Provisional international fees from the supplied 2027 registration proposal are shown in USD. Indonesian participant and accompanying-person fees are to be announced. Final fees, inclusions, taxes and payment arrangements require committee approval."
+    "note": "Provisional international fees from the supplied 2027 registration proposal are shown in USD. Indonesian participant and accompanying-person fees are to be announced. Final fees, taxes and payment arrangements require committee approval. Gala dinner admission follows the participant-category rules below."
   },
   "previousPlanningReference": {
     "sourceYear": 2025,
@@ -56,5 +56,11 @@
       "basis": "User-specified planning exchange rate",
       "date": "2026-11-25"
     }
+  },
+  "galaDinner": {
+    "regular": "Regular participant registration fees include admission to the conference gala dinner.",
+    "student": "Student participant registration fees do not include admission to the conference gala dinner.",
+    "scope": "These rules apply to international and Indonesian participants in both the early-bird and regular registration periods.",
+    "pending": "Accompanying-person admission and any separate student gala dinner ticket option are to be announced."
   }
 }

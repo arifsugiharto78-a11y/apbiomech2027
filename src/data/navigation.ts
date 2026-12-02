@@ -1,7 +1,7 @@
 export const navigation = [
   { label: 'Home', slug: '', items: [] },
   { label: 'About', slug: 'about', items: [
-    ['About 14th APBiomech',''], ['About APAB','apab'], ['Organizing Committee','organizing-committee'], ['Scientific Committee','scientific-committee'], ['Host Institution','host']
+    ['About APBiomech 2027',''], ['About APAB','apab'], ['Organizing Committee','organizing-committee'], ['Scientific Committee','scientific-committee'], ['Host Institution','host']
   ] },
   { label: 'Scientific Programme', slug: 'programme', items: [
     ['Conference Theme and Topics','topics'], ['Keynote Speakers','keynote-speakers'], ['Invited Speakers','invited-speakers'], ['Scientific Programme',''], ['Workshops and Special Sessions','workshops']

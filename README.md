@@ -1,4 +1,4 @@
-# 14th APBiomech
+# APBiomech 2027
 
 Static, responsive conference website built with Astro, TypeScript, Tailwind CSS, and locally served Inter fonts. All public pages are generated as HTML. The participant form operates in DEMO mode without data collection. Separate Google Apps Script/private Google Sheets backend templates are prepared; no backend is deployed or tracking enabled.
 
@@ -6,7 +6,7 @@ Static, responsive conference website built with Astro, TypeScript, Tailwind CSS
 
 GitHub account: **arifsugiharto78-a11y**. Committee demonstration: [https://arifsugiharto78-a11y.github.io/apbiomech2027/](https://arifsugiharto78-a11y.github.io/apbiomech2027/). Source repository: [https://github.com/arifsugiharto78-a11y/apbiomech2027](https://github.com/arifsugiharto78-a11y/apbiomech2027). Check the [Actions deployment status](https://github.com/arifsugiharto78-a11y/apbiomech2027/actions) for the latest build. See [DEMONSTRATION_DEPLOYMENT.md](DEMONSTRATION_DEPLOYMENT.md) for account verification, authorized publication, updates, and committee sharing.
 
-**Public committee demonstration; official launch pending.** The website displays the supplied APAB, ITB, and Masyarakat Biomekanika Indonesia logos. ITB alone identifies the host institution; the faculty name is written in full without its acronym. The active user-requested banner variant displays “14th APBiomech” and retains the ITB and APAB seals while removing the FTMD wordmark. Earlier banner assets are preserved; provenance and edit prompts are recorded in `public/images/branding/BANNER_UPDATE.md`. A WebP is generated at build time. The selected conference venue is Nusa Dua Beach Hotel & Spa – Handwritten Collection, Bali; venue details and an official hotel link are included.
+**Public committee demonstration; official launch pending.** The website displays the supplied APAB, ITB, and Masyarakat Biomekanika Indonesia logos. ITB alone identifies the host institution; the faculty name is written in full without its acronym. The active user-requested banner variant displays “The 14th Asian-Pacific Conference on Biomechanics (APBiomech 2027)” and retains the ITB and APAB seals while removing the FTMD wordmark. Earlier banner assets are preserved; provenance and edit prompts are recorded in `public/images/branding/BANNER_UPDATE.md`. A WebP is generated at build time. The selected conference venue is Nusa Dua Beach Hotel & Spa – Handwritten Collection, Bali; venue details and an official hotel link are included.
 
 The November 2026 content package now supplies the chair welcome and portrait, venue and Bali images, logos, proposed topics, draft author guidance and secretariat address. The owner selected 05-important-dates.md as the provisional timetable and the new USD international estimates (regular 500/600; student 300/350); Indonesian fees remain to be announced. See CONTENT_IMPORT_REVIEW.md for conflicts resolved and incomplete material withheld. Registration stays DEMO and all official launch approvals remain pending.
 
@@ -77,4 +77,8 @@ Original artwork, institutional marks, and supplied photography retain their res
 
 ## Conference and association names
 
-Full conference title: **14th Asian-Pacific Conference on Biomechanics**. Short display name: **14th APBiomech**, without a hyphen or slash. **APAB** identifies the Asian-Pacific Association for Biomechanics. Its supplied introduction appears on the About APAB page, with a homepage summary and a linked original logo. The association website is https://www.jsme.or.jp/conference/apbiomech/index.html. Repository, base path, and planned domain are unchanged.
+Full conference title: **The 14th Asian-Pacific Conference on Biomechanics (APBiomech 2027)**. Short display name: **APBiomech 2027**, with no space within APBiomech. **APAB** identifies the Asian-Pacific Association for Biomechanics. Its supplied introduction appears on the About APAB page, with a homepage summary and a linked original logo. The association website is https://www.jsme.or.jp/conference/apbiomech/index.html. Repository, base path, and planned domain are unchanged.
+
+## November 30 review applied on December 2, 2026
+
+Conference identity, footer institution order, January 2027 registration opening (month only), explicit theme status, template guidance and gala dinner notes follow the owner-supplied Website Review and Revision report. International USD estimates and other provisional deadlines are retained. The official theme, final abstract template and edition-specific conference logo remain pending; no substitute asset or live registration is enabled. See WEBSITE_MAINTENANCE.md for the remaining dependencies.

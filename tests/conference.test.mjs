@@ -54,8 +54,11 @@ test('selected provisional timetable does not become approved deadlines or use c
  const planning=json('planning');
  const dates=json('dates');
  assert.equal(planning.sourceDocument,'05-important-dates.md');assert.equal(planning.deadlineTimeZone,'Asia/Jakarta');
+ const opening=dates.find(row=>row.id==='registration-open');
+ assert.equal(opening.month,'2027-01');assert.equal(opening.date,null);assert.equal(opening.estimatedDate,null);assert.equal(opening.estimatedLabel,null);
+ assert.equal(dates.find(row=>row.id==='abstracts-open').estimatedDate,'2027-02-22');
  for(const row of dates){assert.equal(row.date,null);if(row.estimatedDate)assert.ok(Number.isFinite(new Date(row.estimatedDate).getTime()));}
- for(const [id,date] of Object.entries({'registration-open':'2027-04-19','abstracts-close':'2027-05-23',acceptance:'2027-06-23','early-bird':'2027-07-28','author-registration':'2027-08-02'})){
+ for(const [id,date] of Object.entries({'abstracts-close':'2027-05-23',acceptance:'2027-06-23','early-bird':'2027-07-28','author-registration':'2027-08-02'})){
   assert.equal(dates.find(row=>row.id===id).estimatedDate,date);
  }
  const programme=json('dates').find(row=>row.id==='programme');

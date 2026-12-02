@@ -9,6 +9,10 @@ for(const file of html){
  const source=readFileSync(file,'utf8');
  if(!/<html[^>]*lang="en"/.test(source))errors.push(`${file}: missing English language attribute`);
  if((source.match(/<h1[\s>]/g)||[]).length!==1)errors.push(`${file}: expected one semantic h1`);
+ if(!source.includes(`<meta property="og:site_name" content="${config.abbreviation}"`))errors.push(`${file}: inconsistent Open Graph conference identity`);
+ const eventJson=source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+ try { if(!eventJson||JSON.parse(eventJson).name!==config.name)errors.push(`${file}: inconsistent Event.name`); }
+ catch { errors.push(`${file}: invalid Event structured data`); }
  if(config.launchStatus!=='official'&&!/name="robots" content="noindex, nofollow"/.test(source))errors.push(`${file}: missing preview noindex`);
  if(config.launchStatus!=='official'&&config.preview?.enabled&&!source.includes(config.preview.message))errors.push(`${file}: missing committee-review notification`);
  for(const match of source.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)){

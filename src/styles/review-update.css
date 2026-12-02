@@ -1,0 +1,22 @@
+.registration-opening-band { background: var(--blue); color: white; }
+.registration-opening-band > .container { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 16px; flex-wrap: wrap; }
+.registration-opening-band strong { font-size: 1rem; line-height: 1.6; }
+.registration-opening-band .text-link { color: white; font-size: .9375rem; padding-block: 0; }
+.conference-theme { margin-block: 24px; padding: 16px 20px; border-left: 3px solid var(--cyan); background: var(--light); }
+.conference-theme .eyebrow { margin-bottom: 6px; }
+.conference-theme > p:last-child { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--navy); }
+.home-theme .conference-theme { margin-block: 20px; }
+.page-heading .conference-theme { max-width: 780px; background: white; }
+.gala-dinner-note { margin-block: 20px 28px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--light); }
+.gala-dinner-note h2 { margin-bottom: 12px; font-size: 1.125rem; line-height: 1.5; letter-spacing: -.015em; }
+.gala-dinner-note p { margin-bottom: 10px; font-size: 1rem; line-height: 1.7; }
+.gala-dinner-note p:last-child { margin-bottom: 0; font-size: .875rem; }
+.registration-form .gala-dinner-note { margin: 0; }
+.registration-opening-notice { border-left: 3px solid var(--cyan); padding-left: 16px; }
+.faq-list .text-link { margin-bottom: 18px; }
+@media (max-width: 700px) {
+  .registration-opening-band > .container { gap: 4px; }
+  .registration-opening-band .text-link { width: 100%; }
+  .conference-theme { padding: 14px 16px; }
+  .gala-dinner-note { padding: 16px; }
+}

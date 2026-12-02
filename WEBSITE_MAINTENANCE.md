@@ -202,10 +202,20 @@ The exact review notice is stored in `conference.json` under `preview.message`, 
 
 ## Conference name and APAB introduction
 
-Keep the full conference title and short display name separate from the APAB association name. The short conference label is `14th APBiomech`. The user-approved banner variant is `public/images/branding/apbiomech2027-hero-updated.png`; the original remains alongside it. `conference.json` controls the active `banner` and records `bannerOriginal`. Do not replace either without an approved asset. The supplied APAB text, author attribution, and official link are in `src/data/association.json`; `Association.astro` renders the full introduction and homepage summary.
+Keep the full conference title and short display name separate from the APAB association name. The short conference label is `APBiomech 2027`. The current reviewed banner variant is `public/images/branding/apbiomech2027-hero-reviewed.png`; the original remains alongside it. `conference.json` controls the active `banner` and records `bannerOriginal`. Do not replace either without an approved asset. The supplied APAB text, author attribution, and official link are in `src/data/association.json`; `Association.astro` renders the full introduction and homepage summary.
 
 The active provisional timetable is in dates.json and planning.json, selected from 05-important-dates.md. Do not regenerate it from 2025 lead times. Deadlines use WIB (UTC+7), while the conference countdown uses Bali time (UTC+8). Changes in the local editorial source folder are not imported automatically; update the normalized JSON and page content after review.
 
 ## Supplied content and imagery
 
 The local APBiomech2027-Website-Content folder is an editorial inbox excluded from Git publication. Preserve the originals. Publish reviewed text through src/data and optimized assets through public/images. welcome.json controls the chair message and photo; conference.json includes venue.photos, baliPhotos and active logos. See CONTENT_IMPORT_REVIEW.md for decisions and withheld drafts. Never commit working documents with review comments or internal notes as public downloads.
+
+## November 30 review decisions (applied December 2, 2026)
+
+- REV-01: Use `The 14th Asian-Pacific Conference on Biomechanics (APBiomech 2027)` as the formal identity and `APBiomech 2027` for compact labels. Historical mentions of the APBiomech series remain unchanged. The active banner is a new text-edit variant; previous assets remain intact.
+- REV-02: Secretariat footer order is faculty, then university. Host institution cards still identify ITB as the university.
+- REV-03: `registration-open` in dates.json uses `month: "2027-01"`, with exact date and estimate fields null. Render it as January 2027 with `<time datetime="2027-01">`. Do not populate January 1. Abstract submission opening remains February 22, 2027 (provisional). The shared schedule utility supplies the registration opening notice. DEMO remains active until the system is ready and separately authorized.
+- REV-04: ConferenceTheme.astro renders the explicit pending status on Home, About, and directly below the topics-page title. Topics are separate. Publish an official theme only when supplied and approved.
+- REV-05: Both abstract download controls use conference.abstractTemplate, currently null. The final approved file from Nada is still required. The shared unavailable message and template-page guidance explain the pending state; the preparation section and FAQ link to it. Microsoft CMT remains the submission destination, with its official URL still pending.
+- REV-06: GalaDinnerNote.astro uses registration.json to state that Regular participant fees include gala dinner admission and Student participant fees do not. This applies to international and Indonesian participants in both periods. Notes sit outside the horizontal table scroll region and also appear beside form categories. No accompanying-person entitlement, student dinner price or payment integration is inferred.
+- REV-07: conference.conferenceLogo remains null with Pending Official Logo status. Header.astro is prepared to insert a supplied approved edition logo immediately before APAB; APAB, ITB and MBI remain. Do not use the banner or favicon as a substitute official edition logo.

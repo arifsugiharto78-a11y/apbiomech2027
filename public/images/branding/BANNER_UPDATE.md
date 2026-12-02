@@ -1,8 +1,14 @@
+# Reviewed conference identity — December 2, 2026
+
+Active asset: `apbiomech2027-hero-reviewed.png`, with build-generated WebP. REV-01 of the November 30 review requires the formal title The 14th Asian-Pacific Conference on Biomechanics (APBiomech 2027). A separate built-in imagegen edit updates only the title block, retains the ITB-only host branding and APAB seal, and preserves the earlier source images. The new banner is not an edition-specific conference logo; that official asset is still pending.
+
+Edit prompt: replace the four title lines with `THE 14TH ASIAN-PACIFIC`, `CONFERENCE ON`, `BIOMECHANICS`, `(APBiomech 2027)`. Preserve the full aspect ratio and composition, temple and lake photography, blue panels, APAB and ITB seals, date and Bali location. Do not add a new logo or FTMD mark.
+
 # Conference banner update
 
 The conference is the 14th Asian-Pacific Conference on Biomechanics, shortened to **14th APBiomech**. APAB identifies the Asian-Pacific Association for Biomechanics only.
 
-Active asset: `apbiomech2027-hero-itb.png`, with build-generated WebP. On November 26, 2026, the owner requested removal of the FTMD ITB logo and use of ITB alone for the host institution. This separate variant removes the FTMD ITB wordmark and its Indonesian subtitle from the bottom cyan strip, retaining the ITB and APAB seals, conference title, dates and location. It was created with the built-in image-generation tool in edit mode and visually inspected. The original supplied PNG `apbiomech2027-hero.png`, previous name-label variant `apbiomech2027-hero-updated.png`, and separate institutional logo files are retained unchanged.
+Previous ITB-only asset: `apbiomech2027-hero-itb.png`, with build-generated WebP. On November 26, 2026, the owner requested removal of the FTMD ITB logo and use of ITB alone for the host institution. This separate variant removes the FTMD ITB wordmark and its Indonesian subtitle from the bottom cyan strip, retaining the ITB and APAB seals, conference title, dates and location. It was created with the built-in image-generation tool in edit mode and visually inspected. The original supplied PNG `apbiomech2027-hero.png`, previous name-label variant `apbiomech2027-hero-updated.png`, and separate institutional logo files are retained unchanged.
 
 Host-branding edit prompt:
 

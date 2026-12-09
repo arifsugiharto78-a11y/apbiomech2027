@@ -1,6 +1,12 @@
+# Responsive hero background — December 9, 2026
+
+Active background: apbiomech2027-hero-background.png, with build-generated WebP. The v2 review requests the compact name AP Biomech 2027 and a smaller two-line formal title with Conference on Biomechanics on one desktop line. Hero.astro now renders that title as responsive HTML rather than embedding it in the image. The separate background variant was created with the built-in imagegen edit tool and visually inspected. It removes the four embedded title lines while preserving the photograph, translucent panel, APAB and ITB seals, date and Bali location. All earlier assets remain intact.
+
+Prompt: remove only the four large white title lines from the translucent left panel and reconstruct the underlying scene. Retain the full 1630:965 composition, blue shapes, bottom cyan strip, APAB and ITB seals, November 16–19, 2027, rule and Bali, Indonesia. Do not add text or logos.
+
 # Reviewed conference identity — December 2, 2026
 
-Active asset: `apbiomech2027-hero-reviewed.png`, with build-generated WebP. REV-01 of the November 30 review requires the formal title The 14th Asian-Pacific Conference on Biomechanics (APBiomech 2027). A separate built-in imagegen edit updates only the title block, retains the ITB-only host branding and APAB seal, and preserves the earlier source images. The new banner is not an edition-specific conference logo; that official asset is still pending.
+Previous reviewed asset: `apbiomech2027-hero-reviewed.png`, with build-generated WebP. REV-01 of the November 30 review requires the formal title The 14th Asian-Pacific Conference on Biomechanics (APBiomech 2027). A separate built-in imagegen edit updates only the title block, retains the ITB-only host branding and APAB seal, and preserves the earlier source images. The new banner is not an edition-specific conference logo; that official asset is still pending.
 
 Edit prompt: replace the four title lines with `THE 14TH ASIAN-PACIFIC`, `CONFERENCE ON`, `BIOMECHANICS`, `(APBiomech 2027)`. Preserve the full aspect ratio and composition, temple and lake photography, blue panels, APAB and ITB seals, date and Bali location. Do not add a new logo or FTMD mark.
 

@@ -1,0 +1,7 @@
+---
+import awards from '../data/awards.json';
+import {withBase} from '../utils/url';
+---
+<p>{awards.introduction}</p>
+<section class="proposed-awards" aria-labelledby="proposed-awards-title"><h2 id="proposed-awards-title">Proposed award categories</h2><p class="caption">Subject to committee approval</p><ul>{awards.proposedCategories.map(category=><li>{category}</li>)}</ul><p>{awards.recognition}</p><p>{awards.note}</p></section>
+<section class="subsection"><h2>Yamaguchi Medal</h2><p>The Yamaguchi Medal follows APAB’s rules and selection process. Conference-specific details will be announced when confirmed.</p><a class="text-link" href={withBase('awards/yamaguchi-medal/')}>Yamaguchi Medal information →</a></section>

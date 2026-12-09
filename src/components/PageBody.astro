@@ -19,6 +19,8 @@ import Association from './Association.astro';
 import WelcomeMessage from './WelcomeMessage.astro';
 import VenueGallery from './VenueGallery.astro';
 import ConferenceTheme from './ConferenceTheme.astro';
+import Awards from './Awards.astro';
+import awards from '../data/awards.json';
 interface Props {page:ConferencePage;}
 const {page}=Astro.props;
 const path=page.path;
@@ -31,6 +33,8 @@ const photos=conference.baliPhotos as {image:string;alt:string;credit:string}[];
 {path==='travel/'&&<VenueGallery/>}
 {page.blocks&&<div class="information-blocks">{page.blocks.map(block=><section><h2>{block.title}</h2><p>{block.text}</p>{path==='abstracts/guidelines/'&&block.title==='Language and preparation'&&<a class="text-link" href={withBase('abstracts/template/')}>View the official abstract template status →</a>}</section>)}</div>}
 {path==='programme/topics/'&&<Topics/>}
+{path==='awards/'&&<Awards/>}
+{path==='awards/yamaguchi-medal/'&&<a class="button secondary" href={awards.yamaguchiUrl} target="_blank" rel="noopener noreferrer">APAB Yamaguchi Medal information ↗</a>}
 {path==='programme/'&&<><Programme/><DownloadButton path={conference.programmeDownload} label="Download programme"/></>}
 {path==='programme/keynote-speakers/'&&<Speakers category="keynote"/>}
 {path==='programme/invited-speakers/'&&<Speakers category="invited"/>}

@@ -1,7 +1,7 @@
 export const navigation = [
   { label: 'Home', slug: '', items: [] },
   { label: 'About', slug: 'about', items: [
-    ['About APBiomech 2027',''], ['About APAB','apab'], ['Organizing Committee','organizing-committee'], ['Scientific Committee','scientific-committee'], ['Host Institution','host']
+    ['About AP Biomech 2027',''], ['About APAB','apab'], ['Organizing Committee','organizing-committee'], ['Scientific Committee','scientific-committee'], ['Host Institution','host']
   ] },
   { label: 'Scientific Programme', slug: 'programme', items: [
     ['Conference Theme and Topics','topics'], ['Keynote Speakers','keynote-speakers'], ['Invited Speakers','invited-speakers'], ['Scientific Programme',''], ['Workshops and Special Sessions','workshops']
@@ -12,8 +12,8 @@ export const navigation = [
   { label: 'Registration', slug: 'registration', items: [
     ['Registration Fees',''], ['Registration Portal','portal'], ['Payment Information','payment'], ['Cancellation and Refund Policy','cancellation']
   ] },
-  { label: 'Awards', slug: 'awards', items: [
-    ['Best Paper Awards','best-paper'], ['Young Investigator Awards','young-investigator'], ['Student Awards','student'], ['Travel Fellowships','travel-fellowships']
+  { label: 'Awards & Prizes', slug: 'awards', items: [
+    ['Awards & Prizes',''], ['Yamaguchi Medal','yamaguchi-medal']
   ] },
   { label: 'Venue & Travel', slug: 'travel', items: [
     ['Conference Venue',''], ['Accommodation','accommodation'], ['Travel and Transportation','transportation'], ['Visa Information','visa'], ['Explore Bali','bali']

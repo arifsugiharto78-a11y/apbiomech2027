@@ -4,7 +4,7 @@ import {navigation,routeOf} from '../data/navigation';
 import {withBase} from '../utils/url';
 import Icon from './Icon.astro';
 const current=Astro.url.pathname.replace(import.meta.env.BASE_URL,'').replace(/^\//,'');
-const logos=[...(conference.conferenceLogo ? [{name:'APBiomech 2027 conference logo',image:conference.conferenceLogo,kind:'conference'}] : []),...conference.logos] as {name:string;image:string;url?:string;kind?:string}[];
+const logos=[...(conference.conferenceLogo ? [{name:'AP Biomech 2027 conference logo',image:conference.conferenceLogo,kind:'conference'}] : []),...conference.logos] as {name:string;image:string;url?:string;kind?:string}[];
 const brandName=conference.abbreviation.replace(/\s+\d{4}$/, '');
 const brandYear=conference.abbreviation.match(/\d{4}$/)?.[0] || '';
 ---

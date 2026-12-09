@@ -50,21 +50,20 @@ test('programme data can be filtered and approved dates remain valid',()=>{
  for(const row of fees.categories)for(const field of ['earlyBird','regular'])if(row[field]!==null){assert.equal(typeof row[field],'number');assert.ok(row[field]>=0);assert.ok(fees.currency,'Fees require an approved currency');}
 });
 
-test('selected provisional timetable does not become approved deadlines or use conflicting drafts',()=>{
- const planning=json('planning');
- const dates=json('dates');
- assert.equal(planning.sourceDocument,'05-important-dates.md');assert.equal(planning.deadlineTimeZone,'Asia/Jakarta');
- const opening=dates.find(row=>row.id==='registration-open');
- assert.equal(opening.month,'2027-01');assert.equal(opening.date,null);assert.equal(opening.estimatedDate,null);assert.equal(opening.estimatedLabel,null);
- assert.equal(dates.find(row=>row.id==='abstracts-open').estimatedDate,'2027-02-22');
- for(const row of dates){assert.equal(row.date,null);if(row.estimatedDate)assert.ok(Number.isFinite(new Date(row.estimatedDate).getTime()));}
- for(const [id,date] of Object.entries({'abstracts-close':'2027-05-23',acceptance:'2027-06-23','early-bird':'2027-07-28','author-registration':'2027-08-02'})){
-  assert.equal(dates.find(row=>row.id===id).estimatedDate,date);
+test('v2 review keeps proposed dates separate and lists retained milestones chronologically',()=>{
+ const planning=json('planning');const dates=json('dates');
+ assert.equal(planning.sourceDocument,'Revisi_Website_AP_Biomech_2027v2.docx');assert.equal(planning.deadlineTimeZone,'Asia/Jakarta');
+ for(const [id,date] of Object.entries({'registration-open':'2027-01-18','presenter-registration':'2027-09-06','abstracts-open':'2027-02-22','abstracts-close':'2027-05-23','early-bird':'2027-07-28'})){
+  const row=dates.find(row=>row.id===id);assert.equal(row.date,null);assert.equal(row.estimatedDate,date);
  }
- const programme=json('dates').find(row=>row.id==='programme');
- assert.equal(programme.estimatedDate,null,'Approximate programme milestone must not imply an exact day');
- assert.equal(programme.estimatedLabel,'Mid-August 2027');
+ const acceptance=dates.find(row=>row.id==='acceptance');assert.equal(acceptance.date,'2027-06-23');assert.equal(acceptance.estimatedDate,null);
+ for(const id of ['keynotes-first','author-registration','programme','late-news-close','late-news-notification'])assert.ok(!dates.some(row=>row.id===id));
+ const chronological=dates.map(row=>row.date||row.estimatedDate||conference.start.slice(0,10));assert.deepEqual(chronological,[...chronological].sort());
+ for(const row of dates)if(row.id!=='acceptance')assert.equal(row.date,null);
+ for(const [date,weekday] of [['2027-01-18',1],['2027-09-06',1],['2027-06-23',3]])assert.equal(new Date(date+'T12:00:00Z').getUTCDay(),weekday);
+ assert.equal(conference.registrationOpen,false);assert.equal(json('registration-system').mode,'DEMO');
 });
+
 test('new international estimates use USD while Indonesian fees remain unconfirmed',()=>{
  const fees=json('registration');
  assert.equal(fees.benchmark.currency,'USD');assert.equal(fees.currency,null);

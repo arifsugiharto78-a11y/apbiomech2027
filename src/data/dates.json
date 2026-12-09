@@ -3,127 +3,100 @@
     "id": "registration-open",
     "label": "Registration opens",
     "date": null,
-    "estimatedDate": null,
+    "estimatedDate": "2027-01-18",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "Website Review and Revision – 20261130.docx (REV-03)",
-    "month": "2027-01"
+    "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx",
+    "statusNote": "Proposed · Awaiting committee approval"
   },
   {
     "id": "abstracts-open",
-    "label": "Abstract submission opens",
+    "label": "Extended abstract submission opens",
     "date": null,
     "estimatedDate": "2027-02-22",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
-  },
-  {
-    "id": "keynotes-first",
-    "label": "Keynote speakers announcement (first wave)",
-    "date": null,
-    "estimatedDate": "2027-04-16",
-    "estimatedLabel": null,
-    "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "05-important-dates.md",
+    "statusNote": null
   },
   {
     "id": "abstracts-close",
-    "label": "Abstract submission deadline",
+    "label": "Extended abstract submission closes",
     "date": null,
     "estimatedDate": "2027-05-23",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "05-important-dates.md",
+    "statusNote": null
   },
   {
     "id": "acceptance",
-    "label": "Abstract acceptance notification",
-    "date": null,
-    "estimatedDate": "2027-06-23",
+    "label": "Abstract acceptance notifications are sent",
+    "date": "2027-06-23",
+    "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx",
+    "statusNote": null
   },
   {
     "id": "keynotes-full",
-    "label": "Keynote speakers announcement (full line-up)",
+    "label": "The full keynote speaker lineup is announced",
     "date": null,
     "estimatedDate": "2027-07-16",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "05-important-dates.md",
+    "statusNote": null
   },
   {
     "id": "early-bird",
-    "label": "Early-bird registration deadline",
+    "label": "Early bird registration closes",
     "date": null,
     "estimatedDate": "2027-07-28",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "05-important-dates.md",
+    "statusNote": null
   },
   {
-    "id": "author-registration",
-    "label": "Author registration deadline",
+    "id": "presenter-registration",
+    "label": "Presenter registration closes",
     "date": null,
-    "estimatedDate": "2027-08-02",
+    "estimatedDate": "2027-09-06",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
-  },
-  {
-    "id": "programme",
-    "label": "Programme announcement",
-    "date": null,
-    "estimatedDate": null,
-    "estimatedLabel": "Mid-August 2027",
-    "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
-  },
-  {
-    "id": "late-news-close",
-    "label": "Late-news abstract submission deadline",
-    "date": null,
-    "estimatedDate": "2027-08-20",
-    "estimatedLabel": null,
-    "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
-  },
-  {
-    "id": "late-news-notification",
-    "label": "Late-news abstract notification",
-    "date": null,
-    "estimatedDate": "2027-09-10",
-    "estimatedLabel": null,
-    "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx",
+    "statusNote": "Proposed · Awaiting confirmation"
   },
   {
     "id": "poster-at-glance",
-    "label": "Poster at a Glance submission deadline",
+    "label": "Poster at a Glance submissions close",
     "date": null,
     "estimatedDate": "2027-11-08",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "05-important-dates.md",
+    "statusNote": null
   },
   {
     "id": "regular-registration",
-    "label": "Regular registration deadline",
+    "label": "Regular registration closes",
     "date": null,
     "estimatedDate": "2027-11-08",
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "05-important-dates.md"
+    "sourceDocument": "05-important-dates.md",
+    "statusNote": null
   },
   {
     "id": "conference",
-    "label": "Conference",
+    "label": "The conference takes place",
     "date": null,
     "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
-    "source": "conference"
+    "source": "conference",
+    "statusNote": null
   }
 ]

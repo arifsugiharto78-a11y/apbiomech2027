@@ -231,3 +231,7 @@ The local APBiomech2027-Website-Content folder is an editorial inbox excluded fr
 - Theme: topics.theme remains null; proposedTheme and proposedThemeDescription contain the v2 wording and are rendered on Home, About and Topics with a pending final approval notice. Do not promote the proposal to the approved theme before confirmation.
 - Awards: awards.json supplies three proposed categories and proposed certificate/plaque recognition. The Awards & Prizes pages omit fellowship information. The Yamaguchi Medal page links to APAB’s official award page and makes no conference-specific selection commitment.
 - Files and activation: the final abstract template and edition-specific conference logo are still not supplied. DEMO and noindex stay enabled. Fee estimates and the previously supplied gala dinner rules remain in place.
+
+## Shared header title (December 9, 2026)
+
+The owner requested the full conference name on one line consistently across all pages. Header.astro reads conference.name into conference-header-title. The responsive header grid reserves a full title row on mobile, with font sizing checked down to 320 px. Update the central name rather than adding page-specific copies.

@@ -13,7 +13,8 @@ const brandYear=conference.abbreviation.match(/\d{4}$/)?.[0] || '';
 <div class="info-bar"><div class="container info-inner"><div class="info-facts"><span><Icon name="calendar" size={14}/>{conference.dateLabel}</span><span><Icon name="pin" size={14}/>{conference.location}</span>{conference.email && <a href={`mailto:${conference.email}`}>{conference.email}</a>}</div>{conference.launchStatus !== 'official' && <span class="preview-badge"><i></i>Development preview</span>}</div></div>
 <header class="site-header">
   <div class="container brand-row">
-    <a class="wordmark" href={withBase('')} aria-label={`${conference.abbreviation} home`}><span>{brandName}<span class="wordmark-year">{brandYear}</span></span><small>THE 14TH ASIAN-PACIFIC CONFERENCE ON BIOMECHANICS</small></a>
+    <a class="wordmark" href={withBase('')} aria-label={`${conference.abbreviation} home`}><span>{brandName}<span class="wordmark-year">{brandYear}</span></span></a>
+    <p class="conference-header-title">{conference.name}</p>
     {logos.length?<div class="brand-logos" aria-label="Supplied conference and institutional logos">{logos.map(logo=><img class:list={['official-logo',`kind-${logo.kind}`]} src={withBase(logo.image)} alt={logo.name} width="64" height="64"/>)}</div>:<div class="host-brand"><span class="label">HOSTED BY</span><strong>{conference.host}</strong><small>{conference.faculty}</small></div>}
     <button class="mobile-toggle" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><Icon name="menu"/></button>
   </div>

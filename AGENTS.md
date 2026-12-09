@@ -21,3 +21,5 @@
 - Chair name: Professor Andi Isra Mahyuddin only, with no additional qualifications. Signature closes On behalf of the Local Organizing Committee.
 - January 18 registration opening and September 6 presenter closing are proposals; keep date null and estimatedDate populated until approval. June 23 acceptance notifications are supplied as instructed. Preserve chronological order, retained dates and DEMO safeguards. Remove the specified April keynote, author deadline, programme publication and late-news milestones.
 - The Intelligent, Innovative, and Inclusive Future theme remains proposed (topics.theme is null); display its full proposed wording with the pending status. Award categories and certificate/plaque recognition remain proposed. No fellowship information is to be displayed. Yamaguchi Medal follows APAB rules.
+
+- Keep the shared header’s full conference name on one line on every page. Header.astro renders conference.name once as conference-header-title; the header grid gives it a full row on small screens. Keep the mobile sizing rules so it fits without clipping.

@@ -42,3 +42,16 @@
   .responsive-hero .hero-short-name { margin-top: 10px; font-size: 1rem; }
   .estimated-value small { text-align: left; }
 }
+
+.site-header > .brand-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 4px; padding-block: 16px; }
+.brand-row .wordmark { grid-column: 1; grid-row: 1; min-width: 0; }
+.conference-header-title { grid-column: 1; grid-row: 2; margin: 0; max-width: none; font-size: .875rem; line-height: 1.5; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+.brand-row .brand-logos { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.brand-row .mobile-toggle { grid-column: 2; grid-row: 1; justify-self: end; }
+@media (max-width: 1199px) {
+  .conference-header-title { grid-column: 1 / -1; font-size: clamp(.6875rem, 3.1vw, .875rem); }
+  .brand-row .brand-logos { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+}
+@media (max-width: 359px) {
+  .conference-header-title { font-size: .65625rem; }
+}

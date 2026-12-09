@@ -23,3 +23,5 @@
 - The Intelligent, Innovative, and Inclusive Future theme remains proposed (topics.theme is null); display its full proposed wording with the pending status. Award categories and certificate/plaque recognition remain proposed. No fellowship information is to be displayed. Yamaguchi Medal follows APAB rules.
 
 - Keep the shared header’s full conference name on one line on every page. Header.astro renders conference.name once as conference-header-title; the header grid gives it a full row on small screens. Keep the mobile sizing rules so it fits without clipping.
+
+- The owner requires original APAB and ITB files as separate image elements, never merged into the background photo. Active sources are apab-original.png and itb-original.svg, copied byte-for-byte from the supplied content package. The ITB source was named .png but contains SVG; only its extension changed. Hero.astro clips the legacy bottom strip out of the visible artwork and renders a separate white branding/date band. Preserve original logo pixels and SVG paths.

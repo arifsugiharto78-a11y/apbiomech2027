@@ -235,3 +235,7 @@ The local APBiomech2027-Website-Content folder is an editorial inbox excluded fr
 ## Shared header title (December 9, 2026)
 
 The owner requested the full conference name on one line consistently across all pages. Header.astro reads conference.name into conference-header-title. The responsive header grid reserves a full title row on mobile, with font sizing checked down to 320 px. Update the central name rather than adding page-specific copies.
+
+## Original hero logos (December 9, 2026)
+
+APAB and ITB are now separate image elements below the hero photograph. conference.logos points to apab-original.png and itb-original.svg, which are exact byte copies of logos/logo-apab.png and logos/logo-itb.png from the supplied package. The ITB source is SVG despite its original .png filename; it is published with the correct extension without altering its contents. These original assets are shared by the header, hero and institution/association components. The legacy banner remains preserved, but hero-artwork displays only its top 1630:762 photo region; its embedded logo/date strip is excluded from the visible image. The date and location are HTML in the separate branding band. Do not regenerate, filter, blend, recolor or merge these logos into photographs.

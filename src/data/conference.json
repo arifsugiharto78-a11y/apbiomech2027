@@ -23,16 +23,16 @@
     "message": "Website Preview — For Organizing Committee Review Only. Content is subject to revision before the official launch."
   },
   "banner": "images/branding/apbiomech2027-hero-background.png",
-  "bannerAlt": "Balinese temple and lake with APAB and ITB seals, November 16–19, 2027, Bali, Indonesia.",
+  "bannerAlt": "Balinese temple and lake at the conference destination in Bali.",
   "logos": [
     {
       "name": "Asian-Pacific Association for Biomechanics (APAB)",
-      "image": "images/branding/apab-supplied.webp",
+      "image": "images/branding/apab-original.png",
       "kind": "association"
     },
     {
       "name": "Institut Teknologi Bandung (ITB)",
-      "image": "images/branding/itb-supplied.webp",
+      "image": "images/branding/itb-original.svg",
       "kind": "host"
     },
     {

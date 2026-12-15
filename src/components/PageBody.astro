@@ -21,6 +21,8 @@ import VenueGallery from './VenueGallery.astro';
 import ConferenceTheme from './ConferenceTheme.astro';
 import Awards from './Awards.astro';
 import awards from '../data/awards.json';
+import planning from '../data/planning.json';
+import SubmissionGuidelines from './SubmissionGuidelines.astro';
 interface Props {page:ConferencePage;}
 const {page}=Astro.props;
 const path=page.path;
@@ -31,7 +33,10 @@ const photos=conference.baliPhotos as {image:string;alt:string;credit:string}[];
 {path==='about/apab/'&&<Association full/>}
 {['travel/','travel/accommodation/','travel/transportation/'].includes(path)&&<VenueCard/>}
 {path==='travel/'&&<VenueGallery/>}
-{page.blocks&&<div class="information-blocks">{page.blocks.map(block=><section><h2>{block.title}</h2><p>{block.text}</p>{path==='abstracts/guidelines/'&&block.title==='Language and preparation'&&<a class="text-link" href={withBase('abstracts/template/')}>View the official abstract template status →</a>}</section>)}</div>}
+{page.blocks&&<div class="information-blocks">{page.blocks.map(block=><section><h2>{block.title}</h2><p>{block.text}</p></section>)}</div>}
+{path==='abstracts/guidelines/'&&<SubmissionGuidelines/>}
+{['abstracts/template/','abstracts/presentations/'].includes(path)&&<p><a class="text-link" href={withBase('abstracts/guidelines/')}>Read the Submission Guidelines →</a></p>}
+{['abstracts/portal/','registration/portal/'].includes(path)&&<p class="portal-deadline">{planning.deadlineLabel}</p>}
 {path==='programme/topics/'&&<Topics/>}
 {path==='awards/'&&<Awards/>}
 {path==='awards/yamaguchi-medal/'&&<a class="button secondary" href={awards.yamaguchiUrl} target="_blank" rel="noopener noreferrer">APAB Yamaguchi Medal information ↗</a>}

@@ -58,3 +58,7 @@ For the frontend, record the approval reference in committeeAuthorization, set p
 ## Recovery and deletion
 
 Never return raw exceptions to users. Public logs contain only an opaque request token and outcome code. A lost response may follow a successful write; retry the same UUID. Do not blindly resend SENDING/STATUS_UNKNOWN emails. Review the private row and mail status before a manual resend. Maintain a restricted operator log of any correction, cancellation or deletion. Follow the approved retention process described in REGISTRATION_SYSTEM.md; never upload database snapshots to GitHub.
+
+## Deadline policy for future activation (December 15 review)
+
+All deadlines must use 23:59 WITA (UTC+8), including abstract submission, Poster at a Glance and early bird, presenter and regular registration. The Apps Script manifest already uses Asia/Makassar. This time-zone setting alone does not enforce a registration closing time. Once final cutoff dates are approved, configure and test server-side closure against the shared planning policy before activation. If any external service uses Asia/Jakarta/WIB, 23:59 WITA is 22:59 WIB on the same date. Verify synthetic requests immediately before and after the approved cutoff, independently of browser settings. No such cutoff or live portal is currently active or verified.

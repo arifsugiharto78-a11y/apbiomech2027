@@ -35,3 +35,11 @@ When authorized, put this directory's contents at the root of the `apbiomech2027
 - Acceptance notification and author registration: [2025 submissions page](https://www.apbiomec2025.auckland.ac.nz/submissions/), likewise indexed.
 - Shift method: retain the interval before the conference start (November 18, 2025 → November 16, 2027). Approximate mid-August remains approximate. Use July 30 from the registration table/key dates when resolving the source’s conflicting early-bird date.
 - File-copy verification compares source and destination SHA-256 values for all four supplied branding assets.
+
+## December 15, 2026 revision validation
+
+- Astro check: 54 files, no errors, warnings or hints. All 23 automated tests pass, including the WITA cutoff conversion to 22:59 WIB and removal of withdrawn milestones.
+- Static builds and link/asset scans pass for both the project base and root deployment: 38 HTML pages. The final build uses the existing GitHub Pages project base.
+- Browser review: desktop 1440 px, tablet 768 px, phone 390 px and narrow 320 px. No horizontal page overflow; matching breadcrumb text box heights and top positions on shared rows, with natural wrapping for longer mobile trails. The full shared header remains a single line.
+- The guidelines show five sections, a three-item submission checklist, June 23 acceptance notification and the shared 23:59 WITA notice. Mobile navigation opens, expands Abstract Submission and reaches Submission Guidelines.
+- Registration remains DEMO and the CMT URL remains unset. External cutoff configuration and boundary checks cannot be verified until those portals are supplied; the required 23:59 WITA / 22:59 WIB setup is documented. No unapproved 2025 word limits, talk durations or poster dimensions were adopted.

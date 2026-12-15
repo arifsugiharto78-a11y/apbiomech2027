@@ -5,7 +5,7 @@ import planning from '../data/planning.json';
 import {formatDate} from '../utils/schedule';
 ---
 <div class="dates-content">
-  <p class="planning-note">Registration opening and presenter registration closing dates are proposals awaiting confirmation. Other dates marked provisional await committee approval. {planning.deadlineLabel}</p>
+  <p class="planning-note">The registration opening date is proposed and awaits confirmation. Other dates marked provisional await committee approval. {planning.deadlineLabel}</p>
   <ol class="dates-list">{dates.map(row=><li class:list={{'conference-date':row.id==='conference'}}><span class="timeline-dot"></span><span>{row.label}</span><strong>{row.id==='conference'?conference.dateLabel:row.date?<time datetime={row.date}>{formatDate(row.date)}</time>:row.estimatedDate?<span class="estimated-value"><time datetime={row.estimatedDate}>{formatDate(row.estimatedDate)}</time><small>{row.statusNote || planning.statusLabel}</small></span>:'To be announced'}</strong></li>)}</ol>
   <details class="planning-method"><summary>About this timetable</summary><p>{planning.method}</p><p>{planning.earlyBirdNote}</p></details>
 </div>

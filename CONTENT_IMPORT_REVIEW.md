@@ -22,3 +22,7 @@ Unfilled committee roles, keynote confirmation and biography/photo, conference t
 The abstract Word template remains unapproved according to the supplied checklist. The sponsorship Word working copy contains one review comment and tracked deletions; the supplied PDF contains unfinished artwork, price, contact, tax and booking fields. These files remain local, and official download controls remain unavailable. No reviewed draft is presented as an approved conference document.
 
 Registration stays DEMO; no real records, email acknowledgment, payments, official domain changes or external portal activation are introduced by this update.
+
+## Superseding December 15, 2026 review
+
+The latest owner-supplied revision replaces earlier schedule/timezone decisions: remove the July full-keynote and September presenter-close milestones, retain June 23 acceptance notifications, and use 23:59 WITA (UTC+8) for all deadlines. The five-section English submission draft is integrated with the obsolete presenter-deadline reference resolved as documented in WEBSITE_MAINTENANCE.md. Unapproved 2025 limits and presentation specifications remain withheld.

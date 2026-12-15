@@ -31,22 +31,12 @@
   },
   {
     "id": "acceptance",
-    "label": "Abstract acceptance notifications are sent",
+    "label": "Abstract acceptance notifications",
     "date": "2027-06-23",
     "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
-    "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx",
-    "statusNote": null
-  },
-  {
-    "id": "keynotes-full",
-    "label": "The full keynote speaker lineup is announced",
-    "date": null,
-    "estimatedDate": "2027-07-16",
-    "estimatedLabel": null,
-    "referenceDate": null,
-    "sourceDocument": "05-important-dates.md",
+    "sourceDocument": "AP_Biomech_2027_Daftar_Revisi_Website_dan_Submission_Guidelines-15122026.docx",
     "statusNote": null
   },
   {
@@ -58,16 +48,6 @@
     "referenceDate": null,
     "sourceDocument": "05-important-dates.md",
     "statusNote": null
-  },
-  {
-    "id": "presenter-registration",
-    "label": "Presenter registration closes",
-    "date": null,
-    "estimatedDate": "2027-09-06",
-    "estimatedLabel": null,
-    "referenceDate": null,
-    "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx",
-    "statusNote": "Proposed · Awaiting confirmation"
   },
   {
     "id": "poster-at-glance",

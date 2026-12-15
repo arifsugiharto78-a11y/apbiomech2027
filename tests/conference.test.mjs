@@ -50,17 +50,21 @@ test('programme data can be filtered and approved dates remain valid',()=>{
  for(const row of fees.categories)for(const field of ['earlyBird','regular'])if(row[field]!==null){assert.equal(typeof row[field],'number');assert.ok(row[field]>=0);assert.ok(fees.currency,'Fees require an approved currency');}
 });
 
-test('v2 review keeps proposed dates separate and lists retained milestones chronologically',()=>{
+test('December 15 review retains approved dates, removes withdrawn milestones and uses Bali deadlines',()=>{
  const planning=json('planning');const dates=json('dates');
- assert.equal(planning.sourceDocument,'Revisi_Website_AP_Biomech_2027v2.docx');assert.equal(planning.deadlineTimeZone,'Asia/Jakarta');
- for(const [id,date] of Object.entries({'registration-open':'2027-01-18','presenter-registration':'2027-09-06','abstracts-open':'2027-02-22','abstracts-close':'2027-05-23','early-bird':'2027-07-28'})){
+ assert.equal(planning.sourceDocument,'AP_Biomech_2027_Daftar_Revisi_Website_dan_Submission_Guidelines-15122026.docx');assert.equal(planning.deadlineTimeZone,'Asia/Makassar');
+ assert.equal(planning.deadlineLocalTime,'23:59');assert.equal(planning.deadlineUtcOffset,'+08:00');
+ const cutoff=new Date('2027-05-23T'+planning.deadlineLocalTime+':00'+planning.deadlineUtcOffset);
+ assert.equal(cutoff.toISOString(),'2027-05-23T15:59:00.000Z');
+ assert.equal(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format(cutoff),'22:59');
+ for(const [id,date] of Object.entries({'registration-open':'2027-01-18','abstracts-open':'2027-02-22','abstracts-close':'2027-05-23','early-bird':'2027-07-28'})){
   const row=dates.find(row=>row.id===id);assert.equal(row.date,null);assert.equal(row.estimatedDate,date);
  }
  const acceptance=dates.find(row=>row.id==='acceptance');assert.equal(acceptance.date,'2027-06-23');assert.equal(acceptance.estimatedDate,null);
- for(const id of ['keynotes-first','author-registration','programme','late-news-close','late-news-notification'])assert.ok(!dates.some(row=>row.id===id));
+ for(const id of ['keynotes-full','presenter-registration','keynotes-first','author-registration','programme','late-news-close','late-news-notification'])assert.ok(!dates.some(row=>row.id===id));
  const chronological=dates.map(row=>row.date||row.estimatedDate||conference.start.slice(0,10));assert.deepEqual(chronological,[...chronological].sort());
  for(const row of dates)if(row.id!=='acceptance')assert.equal(row.date,null);
- for(const [date,weekday] of [['2027-01-18',1],['2027-09-06',1],['2027-06-23',3]])assert.equal(new Date(date+'T12:00:00Z').getUTCDay(),weekday);
+ for(const [date,weekday] of [['2027-01-18',1],['2027-06-23',3]])assert.equal(new Date(date+'T12:00:00Z').getUTCDay(),weekday);
  assert.equal(conference.registrationOpen,false);assert.equal(json('registration-system').mode,'DEMO');
 });
 

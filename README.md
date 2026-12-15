@@ -86,3 +86,7 @@ Conference identity, footer institution order, January 2027 registration opening
 ## V2 review applied December 9, 2026
 
 The latest review supersedes the earlier conference spelling and month-only opening notice. The compact name is AP Biomech 2027, and the formal title is The 14th Asian-Pacific Conference on Biomechanics. The chair is Professor Andi Isra Mahyuddin, without appended qualifications. Registration opening on January 18 and presenter registration closing on September 6 are proposals; acceptance notifications remain June 23 as instructed. Key dates are chronological and the specified April keynote, author deadline, programme publication and late-news entries are removed. The proposed Intelligent, Innovative, and Inclusive Future theme is displayed with its pending approval status. Awards & Prizes replaces the earlier award/fellowship structure, with proposed categories and recognition clearly marked.
+
+## December 15, 2026 revision
+
+The latest revision removes the full-keynote announcement and presenter-registration closing milestones, retains June 23 acceptance notifications, and sets all deadlines to 23:59 WITA (UTC+8). Submission Guidelines now use the supplied five-section English draft; template limits and final presentation specifications remain pending. Breadcrumb alignment is shared across pages. CMT and live registration cutoffs still require configuration and verification when those services are supplied; registration remains DEMO. See WEBSITE_MAINTENANCE.md for the policy and source decisions.

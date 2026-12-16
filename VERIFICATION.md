@@ -55,3 +55,7 @@ When authorized, put this directory's contents at the root of the `apbiomech2027
 ## Updated owner-reference poster (December 16, 2026)
 
 The active poster is now based on AP Biomech2027updated.pdf, as subsequently requested by the owner. The original temple photo, introduction, icons and nine topic panels are retained. Selected name fields, theme/status, institution marks, venue, website and QR code are revised. The FTMD wordmark is removed under the standing ITB-only instruction. The old location underline was removed to keep the venue text clear. Export checks also require all nine topic headings to survive and the superseded uppercase conference label to be absent from searchable text.
+
+## Latest poster status and logo correction
+
+The regenerated PDF page text contains neither the theme heading nor pending-approval wording, and contains no separately typeset university or faculty text. The reference APAB / ITB / FTMD logo image streams were compared with the exported PDF and match exactly. The final single-page poster was rendered and visually inspected; QR decoding, clickable PDF website links, conference facts and all nine topic headings passed export validation.

@@ -10,19 +10,12 @@
     "faculty": "Faculty of Mechanical and Aerospace Engineering",
     "theme": "Advancing Biomechanics for an Intelligent, Innovative, and Inclusive Future",
     "themeApproved": false,
-    "themeStatus": "Pending final approval from the Organizing Committee",
+    "themeHeading": "",
+    "themeStatus": "",
     "topicsStatus": "Proposed topics | Subject to Scientific Committee approval",
     "websiteUrl": "https://apbiomech2027.org",
-    "logos": [
-      {
-        "name": "Asian-Pacific Association for Biomechanics (APAB)",
-        "image": "images/branding/apab-original.png"
-      },
-      {
-        "name": "Institut Teknologi Bandung (ITB)",
-        "image": "images/branding/itb-original.svg"
-      }
-    ],
+    "useReferenceLogos": true,
+    "logos": [],
     "outputs": {
       "pdf": "downloads/ap-biomech-2027-poster-a3.pdf",
       "jpeg": "downloads/ap-biomech-2027-poster-a3.jpg",
@@ -43,19 +36,16 @@
   "files": {
     "pdf": {
       "path": "downloads/ap-biomech-2027-poster-a3.pdf",
-      "sha256": "5f5463021e8a978962ef27dc5c17104010b861d05c5968d7b9b63df082c00631"
+      "sha256": "0df2724b210b4e8e0cc0c5cdc5db8de79490373d4e85dfa6853e73072600289d"
     },
     "jpeg": {
       "path": "downloads/ap-biomech-2027-poster-a3.jpg",
-      "sha256": "8d9aa89f0eb97f64455ff34feb660c9d39eb4ec9e6ccccd9edbbfba24325c5e8"
+      "sha256": "b193b2d08fa5f6bc16962f7f7bf2ca4697f58c7102d44608ff2301f32a3a9bfd"
     },
     "preview": {
       "path": "images/publicity/ap-biomech-2027-poster-preview.jpg",
-      "sha256": "28bdfcb283765263cdab2e2e6701fe6d3820c89211adad1c5d0675ccba4999ef"
+      "sha256": "00792a757cbde40aa19ad687717179b0d96b2c728e470a795ccf7c80086edd68"
     }
   },
-  "sourceAssets": {
-    "images/branding/apab-original.png": "a9ba88dec81a14773ba77eac10cf154b1cb6ab1712e389b1b2d1157665e7c139",
-    "images/branding/itb-original.svg": "88f102d7575ba225a0038c910635a680a1459579d48e3fa45fe74c14d23c5475"
-  }
+  "sourceAssets": {}
 }

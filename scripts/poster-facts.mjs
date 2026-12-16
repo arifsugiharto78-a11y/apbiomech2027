@@ -13,10 +13,12 @@ export function posterFacts(){
     location:c.location,venueName:c.venue.name,venueShortName:c.venue.shortName,
     host:c.host,faculty:c.faculty,
     theme:t.theme||t.proposedTheme,themeApproved:!!t.theme,
-    themeStatus:t.theme?'':'Pending final approval from the Organizing Committee',
+    themeHeading:p.showThemeHeading?(t.theme?'Conference Theme':'Proposed Conference Theme'):'',
+    themeStatus:p.showThemeStatus&&!t.theme?'Pending final approval from the Organizing Committee':'',
     topicsStatus:t.approved?'':'Proposed topics | Subject to Scientific Committee approval',
     websiteUrl:c[p.websiteSource],
-    logos:c.logos.filter(logo=>['association','host'].includes(logo.kind)).map(({name,image})=>({name,image})),
+    useReferenceLogos:p.useReferenceLogos===true,
+    logos:p.useReferenceLogos?[]:c.logos.filter(logo=>['association','host'].includes(logo.kind)).map(({name,image})=>({name,image})),
     outputs:{pdf:p.posterPdf,jpeg:p.posterJpeg,preview:p.posterPreview}
   };
 }

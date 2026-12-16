@@ -3,5 +3,8 @@
   "posterJpeg": "downloads/ap-biomech-2027-poster-a3.jpg",
   "posterPreview": "images/publicity/ap-biomech-2027-poster-preview.jpg",
   "websiteSource": "officialDomain",
+  "showThemeHeading": false,
+  "showThemeStatus": false,
+  "useReferenceLogos": true,
   "websiteApproval": "Owner selected apbiomech2027.org for the poster on December 16, 2026. Domain activation remains separate."
 }

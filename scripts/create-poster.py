@@ -142,7 +142,7 @@ def create_pdf(facts, output, source):
     W, H = page.rect.width, page.rect.height
     # The title and institution row have raster duplicates beneath live text.
     # Remove only these named image instances; keep the photograph and all icons.
-    replacements = {'X26', 'X65', 'X63'}
+    replacements = {'X26'} if facts['useReferenceLogos'] else {'X26', 'X65', 'X63'}
     old_images = {image[7]:image[0] for image in page.get_images()}
     assert replacements <= old_images.keys(), 'Reference image structure changed; review it first.'
     for name in replacements:
@@ -159,14 +159,19 @@ def create_pdf(facts, output, source):
     # New theme occupies the previously open sky; topic grid and introduction stay.
     theme_lines=lines(facts['theme'], 'Inter-Semibold', 29, 705)
     assert len(theme_lines) <= 3
-    theme_bottom=max(204,110+(len(theme_lines)-1)*36+59)
+    theme_top=52
+    theme_first_baseline=98+(26 if facts['themeHeading'] else 0)
+    theme_bottom=theme_first_baseline+(len(theme_lines)-1)*36+28
+    if facts['themeStatus']:
+        theme_bottom+=32
     c.saveState()
     c.setFillColor(Color(.025, .16, .27, alpha=.88))
-    c.roundRect(82, H-theme_bottom, 755, theme_bottom-36, 14, fill=1, stroke=0)
+    c.roundRect(82, H-theme_bottom, 755, theme_bottom-theme_top, 14, fill=1, stroke=0)
     c.restoreState()
-    label(c, 'CONFERENCE THEME' if facts['themeApproved'] else 'PROPOSED CONFERENCE THEME', 107, 65, HexColor('#A6EEFA'), 13)
+    if facts['themeHeading']:
+        label(c,facts['themeHeading'].upper(),107,theme_top+26,HexColor('#A6EEFA'),13)
     for index,line in enumerate(theme_lines):
-        text(c, line, 107, 110+index*36, 29, 'Inter-Semibold', white, 705)
+        text(c, line, 107, theme_first_baseline+index*36, 29, 'Inter-Semibold', white, 705)
     if facts['themeStatus']:
         text(c, facts['themeStatus'], 107, theme_bottom-20, 12.5, 'Inter', white, 705)
 
@@ -175,14 +180,8 @@ def create_pdf(facts, output, source):
     text(c, 'Conference on Biomechanics', 87.9, 395, 48, 'Inter-Bold', white, 960)
     text(c, f"({facts['abbreviation']})", 87.9, 487, 53, 'Inter-Bold', white, 900)
 
-    # Replace the obsolete combined FTMD mark with the two original institution marks.
-    c.setFillColor(white)
-    c.roundRect(82, H-691, 182, 101, 10, fill=1, stroke=0)
-    for index,logo in enumerate(facts['logos'][:2]):
-        image_contain(c, prepare_logo(ROOT/'public'/logo['image']), 90+index*83, 606, 68, 68)
-    text(c, facts['host'], 285, 625, 22, 'Inter-Semibold', white, 355)
-    for index,line in enumerate(lines(facts['faculty'], 'Inter', 15, 345)):
-        text(c, line, 285, 652+index*20, 15, 'Inter', white, 345)
+    # Retain the reference APAB / ITB / FTMD logo strip without added institution text.
+    assert facts['useReferenceLogos'], 'This poster revision uses the original reference logo strip.'
 
     def right(value, baseline, size, font='Inter'):
         width=pdfmetrics.stringWidth(plain(value),font,size)
@@ -248,7 +247,15 @@ def main():
     assert 'AP BIOMECH 2027' not in extracted, 'Old title remains in PDF text.'
     for heading in ['Mechanobiology & Cellular Biomechanics','Computational Biomechanics','Organ & Tissue Biomechanics','Fluid & Vascular Mechanics','Sports & Injury Biomechanics','Gait, Kinesiology & Wearables','Biomaterials & Scaffolds','Medical Innovation & Technology','AI, ML & Sensor Data']:
         assert heading in extracted, f'Reference topic missing: {heading}'
-    assert facts['themeApproved'] or facts['themeStatus'] in extracted
+    if facts['themeStatus']:
+        assert facts['themeStatus'] in extracted
+    else:
+        assert 'Pending final approval' not in extracted
+    if not facts['themeHeading']:
+        assert 'PROPOSED CONFERENCE THEME' not in extracted.upper()
+    if facts['useReferenceLogos']:
+        assert facts['host'] not in extracted
+        assert facts['faculty'] not in extracted
     assert abs(float(page.mediabox.width)-W) < 1 and abs(float(page.mediabox.height)-H) < 1
     qr_results = zxingcpp.read_barcodes(Image.open(jpeg))
     assert any(code.text == facts['websiteUrl'] for code in qr_results), 'QR did not decode to the approved website.'

@@ -43,3 +43,11 @@ When authorized, put this directory's contents at the root of the `apbiomech2027
 - Browser review: desktop 1440 px, tablet 768 px, phone 390 px and narrow 320 px. No horizontal page overflow; matching breadcrumb text box heights and top positions on shared rows, with natural wrapping for longer mobile trails. The full shared header remains a single line.
 - The guidelines show five sections, a three-item submission checklist, June 23 acceptance notification and the shared 23:59 WITA notice. Mobile navigation opens, expands Abstract Submission and reaches Submission Guidelines.
 - Registration remains DEMO and the CMT URL remains unset. External cutoff configuration and boundary checks cannot be verified until those portals are supplied; the required 23:59 WITA / 22:59 WIB setup is documented. No unapproved 2025 word limits, talk durations or poster dimensions were adopted.
+
+## December 16, 2026 conference poster
+
+- A3 portrait PDF: 297 x 420 mm, one page, embedded Inter regular/semibold/bold fonts, text matched to current conference facts and theme status, and clickable website links.
+- JPEG: 3508 x 4961 pixels with 300 x 300 dpi metadata. QR code independently decoded to https://apbiomech2027.org, selected by the owner for the poster. The source PDF was rendered with Poppler and its entire page visually inspected after the final typography adjustment.
+- Original APAB and ITB logos are separate from the venue photo; ITB SVG source unchanged. The PDF/JPEG both show Nusa Dua Beach Hotel & Spa - Handwritten Collection, 16-19 November 2027, and the website's full proposed theme with its pending status.
+- Astro check: 57 files, no errors, warnings or hints. All 23 existing tests pass. Poster source facts, asset hashes and export hashes pass verification; builds block stale poster facts.
+- Homepage poster downloads reviewed at desktop 1440 px and phone 390 px: no horizontal overflow, single-column phone card and approximately 50 px high download buttons. Browser PDF download succeeded. Public downloads are the reviewed exports; local delivery and temporary render folders are excluded from Git/publication inventory.

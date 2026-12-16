@@ -1,0 +1,28 @@
+---
+import publicity from '../data/publicity.json';
+import {withBase} from '../utils/url';
+---
+<section class="section container" id="conference-poster" aria-labelledby="poster-heading">
+  <div class="poster-download-card">
+    <a class="poster-preview" href={withBase(publicity.posterPdf)} aria-label="View the AP Biomech 2027 conference poster PDF"><img src={withBase(publicity.posterPreview)} alt="AP Biomech 2027 poster with conference dates, Nusa Dua venue and proposed theme" width="724" height="1024" loading="lazy"/></a>
+    <div>
+      <p class="eyebrow">CONFERENCE POSTER</p>
+      <h2 id="poster-heading">Share AP Biomech 2027</h2>
+      <p>Download the A3 poster with the conference dates, venue and proposed theme. Choose the PDF for printing or the high-resolution JPEG for sharing.</p>
+      <div class="poster-download-actions"><a class="button" href={withBase(publicity.posterPdf)} download>Download PDF</a><a class="button secondary" href={withBase(publicity.posterJpeg)} download>Download JPEG</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .poster-download-card { display: grid; grid-template-columns: 174px minmax(0, 1fr); align-items: center; gap: 40px; padding: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--light); }
+  .poster-preview { display: block; width: 100%; }
+  .poster-preview img { display: block; width: 100%; height: auto; box-shadow: 0 4px 14px #14354d18; }
+  .poster-download-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 16px; }
+  .poster-download-card p { font-size: 1rem; line-height: 1.8; }
+  .poster-download-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  @media (max-width: 700px) {
+    .poster-download-card { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
+    .poster-preview { max-width: 174px; }
+    .poster-download-actions .button { width: 100%; justify-content: center; }
+  }
+</style>

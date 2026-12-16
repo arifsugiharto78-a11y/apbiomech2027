@@ -90,3 +90,7 @@ The latest review supersedes the earlier conference spelling and month-only open
 ## December 15, 2026 revision
 
 The latest revision removes the full-keynote announcement and presenter-registration closing milestones, retains June 23 acceptance notifications, and sets all deadlines to 23:59 WITA (UTC+8). Submission Guidelines now use the supplied five-section English draft; template limits and final presentation specifications remain pending. Breadcrumb alignment is shared across pages. CMT and live registration cutoffs still require configuration and verification when those services are supplied; registration remains DEMO. See WEBSITE_MAINTENANCE.md for the policy and source decisions.
+
+## Conference poster (December 16, 2026)
+
+The homepage includes A3 PDF and 300 dpi JPEG downloads. Poster facts come from the same conference, theme and logo data as the site. The owner selected apbiomech2027.org as the printed address and QR destination; this does not activate the domain. The theme retains its proposed status. Build runs verify:poster and refuses to publish if the poster facts or source assets differ from the website; regenerate the exports after relevant changes. See WEBSITE_MAINTENANCE.md for the generation command.

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import ConferenceTheme from '../components/ConferenceTheme.astro';
+import ConferencePoster from '../components/ConferencePoster.astro';
 import WelcomeMessage from '../components/WelcomeMessage.astro';
 import QuickAccess from '../components/QuickAccess.astro';
 import ImportantDates from '../components/ImportantDates.astro';
@@ -24,6 +25,7 @@ const photos=conference.baliPhotos as {image:string;alt:string;credit:string}[];
   <section class="section container"><div class="section-top"><div><p class="eyebrow">THE SCIENCE THAT CONNECTS US</p><h2>Scientific topics</h2></div><a class="text-link" href={withBase('programme/topics/')}>Explore scientific topics<Icon size={17}/></a></div><p class="section-intro max-copy">From cells and tissues to human movement and intelligent systems, discover the breadth of biomechanics.</p><Topics/></section>
   <section class="section speaker-section"><div class="container"><div class="section-top"><div><p class="eyebrow">IDEAS. INSIGHT. INSPIRATION.</p><h2>Keynote & invited speakers</h2></div><a class="text-link" href={withBase('programme/keynote-speakers/')}>Speaker updates<Icon size={17}/></a></div><Speakers/></div></section>
   <section class="section container"><div class="section-top"><div><p class="eyebrow">STAY IN THE LOOP</p><h2>Latest announcements</h2></div><a class="text-link" href={withBase('news/')}>All updates<Icon size={17}/></a></div><AnnouncementCards limit={3}/></section>
+  <ConferencePoster/>
   <section class="bali-section"><div class="container bali-inner"><div><p class="eyebrow">BEYOND THE CONFERENCE</p><h2>Scientific discovery.<br/><span>Balinese hospitality.</span></h2><p>Come for the exchange of ideas. Discover the culture, natural landscapes, and warm welcome of Bali, Indonesia.</p><a class="button light" href={withBase('travel/bali/')}>Discover Bali<Icon size={18}/></a></div><div class="bali-side">{photos.length?<figure><img src={withBase(photos[0].image)} alt={photos[0].alt} width="720" height="480" loading="lazy"/><figcaption>{photos[0].credit}</figcaption></figure>:<><span class="bali-place">Bali.</span><span class="bali-country">INDONESIA · ASIA / MAKASSAR</span><p>Culture. Connection. Discovery.</p></>}</div></div></section>
   <section class="section container"><Association/></section>
   <section class="section container hosts-section"><p class="eyebrow">BRINGING THE COMMUNITY TOGETHER</p><h2>Our host & association</h2><Sponsors/></section>

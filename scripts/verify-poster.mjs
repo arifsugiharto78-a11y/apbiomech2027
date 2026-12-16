@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {posterFacts} from './poster-facts.mjs';
+const manifest=JSON.parse(readFileSync('src/generated/poster.json','utf8'));
+assert.deepEqual(manifest.facts,posterFacts(),'Poster content differs from current website data. Regenerate the poster before publication.');
+const hash=path=>createHash('sha256').update(readFileSync(`public/${path}`)).digest('hex');
+for(const {path,sha256} of Object.values(manifest.files))assert.equal(hash(path),sha256,`Poster export changed: ${path}`);
+for(const [path,sha256] of Object.entries(manifest.sourceAssets))assert.equal(hash(path),sha256,`Poster source changed: ${path}; regenerate the poster.`);
+assert.equal(manifest.qrVerifiedUrl,manifest.facts.websiteUrl);
+console.log('Poster facts, source images, export hashes and verified QR destination match the website.');

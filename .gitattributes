@@ -1,0 +1,6 @@
+# Preserve printable exports byte for byte across Windows and Linux checkouts.
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary

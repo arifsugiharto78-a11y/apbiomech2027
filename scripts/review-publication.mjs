@@ -1,7 +1,7 @@
 import {readdirSync,readFileSync,lstatSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
 const root=process.cwd();
-const excluded=new Set(['.git','node_modules','dist','.astro','work','.openai','.codex']);
+const excluded=new Set(['.git','node_modules','dist','.astro','work','output','tmp','.openai','.codex']);
 const records=[];const findings=[];
 function walk(dir){for(const name of readdirSync(dir)){
  const absolute=path.join(dir,name);const relative=path.relative(root,absolute).replaceAll('\\','/');

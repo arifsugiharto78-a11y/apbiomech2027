@@ -51,3 +51,7 @@ When authorized, put this directory's contents at the root of the `apbiomech2027
 - Original APAB and ITB logos are separate from the venue photo; ITB SVG source unchanged. The PDF/JPEG both show Nusa Dua Beach Hotel & Spa - Handwritten Collection, 16-19 November 2027, and the website's full proposed theme with its pending status.
 - Astro check: 57 files, no errors, warnings or hints. All 23 existing tests pass. Poster source facts, asset hashes and export hashes pass verification; builds block stale poster facts.
 - Homepage poster downloads reviewed at desktop 1440 px and phone 390 px: no horizontal overflow, single-column phone card and approximately 50 px high download buttons. Browser PDF download succeeded. Public downloads are the reviewed exports; local delivery and temporary render folders are excluded from Git/publication inventory.
+
+## Updated owner-reference poster (December 16, 2026)
+
+The active poster is now based on AP Biomech2027updated.pdf, as subsequently requested by the owner. The original temple photo, introduction, icons and nine topic panels are retained. Selected name fields, theme/status, institution marks, venue, website and QR code are revised. The FTMD wordmark is removed under the standing ITB-only instruction. The old location underline was removed to keep the venue text clear. Export checks also require all nine topic headings to survive and the superseded uppercase conference label to be absent from searchable text.

@@ -1,10 +1,11 @@
-"""Create and validate the A3 conference poster from the website's shared facts.
+"""Revise the owner's reference poster using the website's shared conference facts.
 
 Requires Node/sharp and scripts/poster-requirements.txt. Poppler must be on PATH,
 or supplied with --poppler-bin. Original source logos are never modified.
 """
 import argparse
 import hashlib
+import io
 import json
 import shutil
 import subprocess
@@ -23,6 +24,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 import zxingcpp
+import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'output/pdf'
@@ -129,99 +131,123 @@ def draw_qr(c, url, x, top, size):
     c.linkURL(url, (x, H-top-size, x+size, H-top), relative=0, thickness=0)
 
 
-def create_pdf(facts, output):
-    c = canvas.Canvas(str(output), pagesize=A3, pageCompression=1, invariant=1)
-    c.setTitle(f"{facts['abbreviation']} - Conference Poster")
-    c.setAuthor(facts['host'])
-    c.setSubject(f"{facts['name']} | {facts['dateLabel']} | {facts['venueName']} | {facts['theme']}")
-    c.setCreator('AP Biomech 2027 - website-synchronised publicity')
-    c.setFillColor(white)
-    c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(TEAL)
-    c.rect(0, H-5, W, 5, fill=1, stroke=0)
+def create_pdf(facts, output, source):
+    """Revise selected fields while preserving the supplied photo/topic artwork."""
+    global W, H
+    target_w, target_h = A3
+    document = fitz.open(source)
+    assert len(document) == 1, 'Review a changed reference layout before generation.'
+    page = document[0]
+    assert abs(page.rect.width-1190.25) < 1 and abs(page.rect.height-1683.75) < 1
+    W, H = page.rect.width, page.rect.height
+    # The title and institution row have raster duplicates beneath live text.
+    # Remove only these named image instances; keep the photograph and all icons.
+    replacements = {'X26', 'X65', 'X63'}
+    old_images = {image[7]:image[0] for image in page.get_images()}
+    assert replacements <= old_images.keys(), 'Reference image structure changed; review it first.'
+    for name in replacements:
+        page.delete_image(old_images[name])
+    for rect in [fitz.Rect(75, 270, 805, 552), fitz.Rect(650, 590, 1120, 705)]:
+        page.add_redact_annot(rect, fill=None, cross_out=False)
+    page.apply_redactions(images=0, graphics=0, text=0)
+    # Remove the old location underline that would cross the new venue line.
+    page.add_redact_annot(fitz.Rect(873,653,1109,657),fill=None,cross_out=False)
+    page.apply_redactions(images=0,graphics=1,text=1)
 
-    # Original marks on a white band, separate from the venue photograph.
-    for index, logo in enumerate(facts['logos']):
-        image_contain(c, prepare_logo(ROOT/'public'/logo['image']), MARGIN+index*82, 29, 64, 64)
-    text(c, 'HOSTED BY', 340, 36, 10.5, 'Inter-Semibold', MUTED, 445)
-    text(c, facts['host'], 340, 62, 19.5, 'Inter-Semibold', INK, 445)
-    for index, line in enumerate(lines(facts['faculty'], 'Inter', 12.5, 440)):
-        text(c, line, 340, 83+index*16, 12.5, max_width=440)
-
-    c.setFillColor(NAVY)
-    c.rect(0, H-356, W, 238, fill=1, stroke=0)
-    text(c, 'The 14th Asian-Pacific', MARGIN, 164, 30, 'Inter-Semibold', white)
-    text(c, 'Conference on Biomechanics', MARGIN, 210, 36, 'Inter-Semibold', white)
-    # Assert the display lines still represent the central formal title exactly.
-    assert 'The 14th Asian-Pacific Conference on Biomechanics' == facts['name']
-    text(c, facts['abbreviation'], MARGIN, 281, 58, 'Inter-Bold', white)
-    c.setStrokeColor(TEAL)
-    c.setLineWidth(3)
-    c.line(MARGIN, H-304, MARGIN+54, H-304)
-    text(c, facts['dateLabel'], MARGIN, 333, 27, 'Inter-Semibold', white)
-    location_width = pdfmetrics.stringWidth(facts['location'].upper(), 'Inter-Semibold', 15)
-    text(c, facts['location'].upper(), W-MARGIN-location_width, 331, 15, 'Inter-Semibold', white)
-
-    # This is the same venue photograph used on the website.
-    photo = ROOT/'public'/facts['photo']
-    image_cover(c, photo, 0, 356, W, 310)
+    overlay = io.BytesIO()
+    c = canvas.Canvas(overlay, pagesize=(W,H), pageCompression=1, invariant=1)
+    # New theme occupies the previously open sky; topic grid and introduction stay.
+    theme_lines=lines(facts['theme'], 'Inter-Semibold', 29, 705)
+    assert len(theme_lines) <= 3
+    theme_bottom=max(204,110+(len(theme_lines)-1)*36+59)
     c.saveState()
-    c.setFillColor(Color(0.035, .16, .23, alpha=.88))
-    c.rect(0, H-666, W, 78, fill=1, stroke=0)
+    c.setFillColor(Color(.025, .16, .27, alpha=.88))
+    c.roundRect(82, H-theme_bottom, 755, theme_bottom-36, 14, fill=1, stroke=0)
     c.restoreState()
-    label(c, 'CONFERENCE VENUE', MARGIN, 610, HexColor('#83E0ED'), 10.5)
-    text(c, facts['venueName'], MARGIN, 642, 22, 'Inter-Semibold', white)
-
-    label(c, 'CONFERENCE THEME' if facts['themeApproved'] else 'PROPOSED CONFERENCE THEME', MARGIN, 705, BLUE, 12)
-    theme_lines = lines(facts['theme'], 'Inter-Semibold', 31, WIDTH-15)
-    assert len(theme_lines) <= 3, 'Theme no longer fits the poster; review the layout.'
-    for index, line in enumerate(theme_lines):
-        text(c, line, MARGIN, 754+index*40, 31, 'Inter-Semibold', INK)
+    label(c, 'CONFERENCE THEME' if facts['themeApproved'] else 'PROPOSED CONFERENCE THEME', 107, 65, HexColor('#A6EEFA'), 13)
+    for index,line in enumerate(theme_lines):
+        text(c, line, 107, 110+index*36, 29, 'Inter-Semibold', white, 705)
     if facts['themeStatus']:
-        text(c, facts['themeStatus'], MARGIN, 864, 12.5, 'Inter', MUTED)
-    c.setStrokeColor(HexColor('#D4E3EB'))
-    c.setLineWidth(.7)
-    c.line(MARGIN, H-889, W-MARGIN, H-889)
-    text(c, 'Researchers  |  Engineers  |  Clinicians  |  Industry professionals', MARGIN, 920, 15, 'Inter', MUTED)
+        text(c, facts['themeStatus'], 107, theme_bottom-20, 12.5, 'Inter', white, 705)
 
-    c.setFillColor(NAVY)
-    c.rect(0, 0, W, H-949, fill=1, stroke=0)
-    label(c, 'CONFERENCE WEBSITE', MARGIN, 991, HexColor('#83E0ED'), 12)
-    website = facts['websiteUrl'].removeprefix('https://').removeprefix('http://').rstrip('/')
-    text(c, website, MARGIN, 1037, 32, 'Inter-Semibold', white, 560)
-    text(c, 'Programme, submission and', MARGIN, 1077, 16, 'Inter', white, 530)
-    text(c, 'registration updates', MARGIN, 1102, 16, 'Inter', white, 530)
-    c.linkURL(facts['websiteUrl'], (MARGIN, H-1046, MARGIN+560, H-1007), relative=0, thickness=0)
-    draw_qr(c, facts['websiteUrl'], W-MARGIN-128, 981, 128)
-    text(c, 'SCAN FOR DETAILS', W-MARGIN-122, 1133, 10.2, 'Inter-Semibold', white, 128)
+    assert facts['name'] == 'The 14th Asian-Pacific Conference on Biomechanics'
+    text(c, 'The 14th Asian-Pacific', 87.9, 332, 48, 'Inter-Bold', white, 900)
+    text(c, 'Conference on Biomechanics', 87.9, 395, 48, 'Inter-Bold', white, 960)
+    text(c, f"({facts['abbreviation']})", 87.9, 487, 53, 'Inter-Bold', white, 900)
+
+    # Replace the obsolete combined FTMD mark with the two original institution marks.
+    c.setFillColor(white)
+    c.roundRect(82, H-691, 182, 101, 10, fill=1, stroke=0)
+    for index,logo in enumerate(facts['logos'][:2]):
+        image_contain(c, prepare_logo(ROOT/'public'/logo['image']), 90+index*83, 606, 68, 68)
+    text(c, facts['host'], 285, 625, 22, 'Inter-Semibold', white, 355)
+    for index,line in enumerate(lines(facts['faculty'], 'Inter', 15, 345)):
+        text(c, line, 285, 652+index*20, 15, 'Inter', white, 345)
+
+    def right(value, baseline, size, font='Inter'):
+        width=pdfmetrics.stringWidth(plain(value),font,size)
+        text(c,value,1110-width,baseline,size,font,white,560)
+    right(facts['dateLabel'], 631, 36, 'Inter-Bold')
+    right(facts['venueShortName'], 664, 23, 'Inter-Semibold')
+    collection=facts['venueName'].replace(facts['venueShortName'],'',1).lstrip(' -\u2013')
+    right(f"{collection} | {facts['location']}", 692, 18)
+    if facts['topicsStatus']:
+        text(c,facts['topicsStatus'],83.5,924,12.5,'Inter',white,1025)
+
+    draw_qr(c, facts['websiteUrl'], 1065, 65, 106)
+    text(c, 'SCAN WEBSITE', 1071, 193, 10.5, 'Inter-Semibold', NAVY, 112)
+    website=facts['websiteUrl'].removeprefix('https://').rstrip('/')
+    website_width=pdfmetrics.stringWidth(website,'Inter-Semibold',28)
+    text(c,website,(W-website_width)/2,1663,28,'Inter-Semibold',white,1000)
     c.showPage()
     c.save()
+    edits=fitz.open(stream=overlay.getvalue(),filetype='pdf')
+    page.show_pdf_page(page.rect,edits,0)
+    # show_pdf_page preserves source vectors and embedded fonts; scale proportionally.
+    result=fitz.open()
+    destination=result.new_page(width=target_w,height=target_h)
+    destination.draw_rect(destination.rect,color=None,fill=(.08,.12,.27))
+    destination.show_pdf_page(destination.rect,document,0)
+    destination.insert_link({'kind':fitz.LINK_URI,'from':fitz.Rect(265,1152,580,1188),'uri':facts['websiteUrl']})
+    destination.insert_link({'kind':fitz.LINK_URI,'from':fitz.Rect(752,44,830,124),'uri':facts['websiteUrl']})
+    result.set_metadata({'title':f"{facts['abbreviation']} - Updated Conference Poster",'author':facts['host'],'subject':facts['name'],'creator':'AP Biomech 2027 reference poster revision'})
+    result.save(output,garbage=4,deflate=True)
+    result.close()
+    document.close()
+    W,H=target_w,target_h
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--poppler-bin', type=Path)
+    parser.add_argument('--source', type=Path, required=True, help='Owner-supplied AP Biomech2027updated.pdf')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     facts = json.loads(run(['node', 'scripts/poster-facts.mjs']))
     assert facts['websiteUrl'].startswith('https://')
     font_setup()
-    pdf = OUT/'AP-Biomech-2027-Poster-A3.pdf'
-    create_pdf(facts, pdf)
+    basename='AP-Biomech-2027-Poster-Updated-A3'
+    pdf = OUT/f'{basename}.pdf'
+    create_pdf(facts, pdf, args.source)
     pdftoppm = args.poppler_bin/'pdftoppm.exe' if args.poppler_bin else shutil.which('pdftoppm')
     if not pdftoppm:
         raise RuntimeError('Poppler pdftoppm is needed to render and validate the poster.')
-    run([pdftoppm, '-singlefile', '-r', '300', '-jpeg', '-jpegopt', 'quality=96', pdf, OUT/'AP-Biomech-2027-Poster-A3'])
-    jpeg = OUT/'AP-Biomech-2027-Poster-A3.jpg'
+    run([pdftoppm, '-singlefile', '-r', '300', '-jpeg', '-jpegopt', 'quality=96', pdf, OUT/basename])
+    jpeg = OUT/f'{basename}.jpg'
     run([pdftoppm, '-singlefile', '-r', '96', '-png', pdf, TMP/'AP-Biomech-2027-Poster-preview'])
 
     reader = PdfReader(pdf)
     assert len(reader.pages) == 1
     page = reader.pages[0]
     extracted = ' '.join(page.extract_text().split())
-    for field in ['name', 'abbreviation', 'dateLabel', 'venueName', 'theme']:
+    for field in ['name', 'abbreviation', 'dateLabel', 'venueShortName', 'theme']:
         assert plain(facts[field]) in extracted, f'PDF missing {field}'
+    assert facts['location'] in extracted
+    assert facts['venueName'].replace(facts['venueShortName'],'',1).lstrip(' -\u2013') in extracted
+    assert 'AP BIOMECH 2027' not in extracted, 'Old title remains in PDF text.'
+    for heading in ['Mechanobiology & Cellular Biomechanics','Computational Biomechanics','Organ & Tissue Biomechanics','Fluid & Vascular Mechanics','Sports & Injury Biomechanics','Gait, Kinesiology & Wearables','Biomaterials & Scaffolds','Medical Innovation & Technology','AI, ML & Sensor Data']:
+        assert heading in extracted, f'Reference topic missing: {heading}'
     assert facts['themeApproved'] or facts['themeStatus'] in extracted
     assert abs(float(page.mediabox.width)-W) < 1 and abs(float(page.mediabox.height)-H) < 1
     qr_results = zxingcpp.read_barcodes(Image.open(jpeg))
@@ -242,12 +268,13 @@ def main():
         shutil.copyfile(source, target)
     manifest = {
         'facts': facts,
+        'referenceDocument': {'name':args.source.name,'sha256':digest(args.source)},
         'format': 'A3 portrait, 297 x 420 mm',
         'jpegPixels': size,
         'jpegDpi': 300,
         'qrVerifiedUrl': facts['websiteUrl'],
         'files': {key: {'path': facts['outputs'][key], 'sha256': digest(ROOT/'public'/facts['outputs'][key])} for key in ['pdf','jpeg','preview']},
-        'sourceAssets': {asset:digest(ROOT/'public'/asset) for asset in [facts['photo'], *[logo['image'] for logo in facts['logos']]]}
+        'sourceAssets': {logo['image']:digest(ROOT/'public'/logo['image']) for logo in facts['logos']}
     }
     (ROOT/'src/generated/poster.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n', encoding='utf8', newline='\n')
     print(json.dumps({'pdf': str(pdf), 'jpeg':str(jpeg), 'jpegPixels':size, 'qrVerifiedUrl':facts['websiteUrl'], 'textValidation':'passed'}, indent=2))

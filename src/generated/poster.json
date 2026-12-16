@@ -11,6 +11,7 @@
     "theme": "Advancing Biomechanics for an Intelligent, Innovative, and Inclusive Future",
     "themeApproved": false,
     "themeStatus": "Pending final approval from the Organizing Committee",
+    "topicsStatus": "Proposed topics | Subject to Scientific Committee approval",
     "websiteUrl": "https://apbiomech2027.org",
     "logos": [
       {
@@ -20,18 +21,17 @@
       {
         "name": "Institut Teknologi Bandung (ITB)",
         "image": "images/branding/itb-original.svg"
-      },
-      {
-        "name": "Masyarakat Biomekanika Indonesia",
-        "image": "images/branding/mbi-logo.png"
       }
     ],
-    "photo": "images/venue/ndbhs-aerial.webp",
     "outputs": {
       "pdf": "downloads/ap-biomech-2027-poster-a3.pdf",
       "jpeg": "downloads/ap-biomech-2027-poster-a3.jpg",
       "preview": "images/publicity/ap-biomech-2027-poster-preview.jpg"
     }
+  },
+  "referenceDocument": {
+    "name": "AP Biomech2027updated.pdf",
+    "sha256": "19d03bd0ad25347be3b11af0f71e17ebb192bd1ffdfb59c3e385a42d39a75097"
   },
   "format": "A3 portrait, 297 x 420 mm",
   "jpegPixels": [
@@ -43,21 +43,19 @@
   "files": {
     "pdf": {
       "path": "downloads/ap-biomech-2027-poster-a3.pdf",
-      "sha256": "e04d8016df8d38fc3148700b02afca1514c251640ac7d3aa4504dd633c0c9d4e"
+      "sha256": "5f5463021e8a978962ef27dc5c17104010b861d05c5968d7b9b63df082c00631"
     },
     "jpeg": {
       "path": "downloads/ap-biomech-2027-poster-a3.jpg",
-      "sha256": "6c59ab45ae3351c96801285a3455082f677de0ca6883609dc150aad99e3cac6a"
+      "sha256": "8d9aa89f0eb97f64455ff34feb660c9d39eb4ec9e6ccccd9edbbfba24325c5e8"
     },
     "preview": {
       "path": "images/publicity/ap-biomech-2027-poster-preview.jpg",
-      "sha256": "f18ad52b8fa8d386b560fece69f44fc0f64fbcce6053f383238c2dd90c1e9197"
+      "sha256": "28bdfcb283765263cdab2e2e6701fe6d3820c89211adad1c5d0675ccba4999ef"
     }
   },
   "sourceAssets": {
-    "images/venue/ndbhs-aerial.webp": "9ab5b7f5523bdf16e8632be10be970f4d2b2fddd7346ffe47782508198c66e27",
     "images/branding/apab-original.png": "a9ba88dec81a14773ba77eac10cf154b1cb6ab1712e389b1b2d1157665e7c139",
-    "images/branding/itb-original.svg": "88f102d7575ba225a0038c910635a680a1459579d48e3fa45fe74c14d23c5475",
-    "images/branding/mbi-logo.png": "ebb3633abfed86746ec069df5c0f02c427b98f96b2759e958330c2c1387020b1"
+    "images/branding/itb-original.svg": "88f102d7575ba225a0038c910635a680a1459579d48e3fa45fe74c14d23c5475"
   }
 }

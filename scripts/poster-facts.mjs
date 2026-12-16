@@ -14,9 +14,9 @@ export function posterFacts(){
     host:c.host,faculty:c.faculty,
     theme:t.theme||t.proposedTheme,themeApproved:!!t.theme,
     themeStatus:t.theme?'':'Pending final approval from the Organizing Committee',
+    topicsStatus:t.approved?'':'Proposed topics | Subject to Scientific Committee approval',
     websiteUrl:c[p.websiteSource],
-    logos:c.logos.map(({name,image})=>({name,image})),
-    photo:c.venue.photos[0].image,
+    logos:c.logos.filter(logo=>['association','host'].includes(logo.kind)).map(({name,image})=>({name,image})),
     outputs:{pdf:p.posterPdf,jpeg:p.posterJpeg,preview:p.posterPreview}
   };
 }

@@ -94,3 +94,5 @@ The latest revision removes the full-keynote announcement and presenter-registra
 ## Conference poster (December 16, 2026)
 
 The homepage includes A3 PDF and 300 dpi JPEG downloads. Poster facts come from the same conference, theme and logo data as the site. The owner selected apbiomech2027.org as the printed address and QR destination; this does not activate the domain. The theme retains its proposed status. Build runs verify:poster and refuses to publish if the poster facts or source assets differ from the website; regenerate the exports after relevant changes. See WEBSITE_MAINTENANCE.md for the generation command.
+
+The active poster follows the owner-supplied AP Biomech2027updated.pdf layout, retaining its temple artwork, introduction and nine scientific-topic panels. Regeneration requires the original reference PDF via --source.

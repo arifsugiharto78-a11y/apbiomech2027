@@ -31,3 +31,5 @@
 - Breadcrumb links and current-page spans share vertical padding and flex alignment; preserve readable wrapping on narrow screens.
 
 - The December 16 poster uses the website's shared facts through scripts/poster-facts.mjs, with the owner-selected officialDomain as its printed address and QR destination. Keep the proposed-theme status until approved. Run scripts/create-poster.py after relevant conference/theme/logo/photo edits, inspect its render, and commit the reviewed public exports plus src/generated/poster.json. Build verifies these facts and hashes before publication. Domain activation is not part of poster publication.
+
+- The owner subsequently selected AP Biomech2027updated.pdf as the poster design base. Preserve its temple photo, introduction and nine topic panels. Regeneration now requires --source pointing to the local reference PDF; source filename/hash are recorded without publishing the original. The updated name, theme/status, venue, URL/QR and original APAB/ITB marks are the bounded revision areas.

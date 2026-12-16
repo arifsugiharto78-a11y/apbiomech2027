@@ -1,15 +1,19 @@
 ---
 import publicity from '../data/publicity.json';
+import manifest from '../generated/poster.json';
 import {withBase} from '../utils/url';
+const pdfUrl=`${withBase(publicity.posterPdf)}?v=${manifest.files.pdf.sha256.slice(0,12)}`;
+const jpegUrl=`${withBase(publicity.posterJpeg)}?v=${manifest.files.jpeg.sha256.slice(0,12)}`;
+const previewUrl=`${withBase(publicity.posterPreview)}?v=${manifest.files.preview.sha256.slice(0,12)}`;
 ---
 <section class="section container" id="conference-poster" aria-labelledby="poster-heading">
   <div class="poster-download-card">
-    <a class="poster-preview" href={withBase(publicity.posterPdf)} aria-label="View the AP Biomech 2027 conference poster PDF"><img src={withBase(publicity.posterPreview)} alt="AP Biomech 2027 poster with conference dates, Nusa Dua venue and proposed theme" width="724" height="1024" loading="lazy"/></a>
+    <a class="poster-preview" href={pdfUrl} aria-label="View the AP Biomech 2027 conference poster PDF"><img src={previewUrl} alt="AP Biomech 2027 poster with conference dates, Nusa Dua venue and proposed theme" width="724" height="1024" loading="lazy"/></a>
     <div>
       <p class="eyebrow">CONFERENCE POSTER</p>
       <h2 id="poster-heading">Share AP Biomech 2027</h2>
       <p>Download the A3 poster with the conference dates, venue and proposed theme. Choose the PDF for printing or the high-resolution JPEG for sharing.</p>
-      <div class="poster-download-actions"><a class="button" href={withBase(publicity.posterPdf)} download>Download PDF</a><a class="button secondary" href={withBase(publicity.posterJpeg)} download>Download JPEG</a></div>
+      <div class="poster-download-actions"><a class="button" href={pdfUrl} download>Download PDF</a><a class="button secondary" href={jpegUrl} download>Download JPEG</a></div>
     </div>
   </div>
 </section>

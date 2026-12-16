@@ -50,7 +50,7 @@ test('programme data can be filtered and approved dates remain valid',()=>{
  for(const row of fees.categories)for(const field of ['earlyBird','regular'])if(row[field]!==null){assert.equal(typeof row[field],'number');assert.ok(row[field]>=0);assert.ok(fees.currency,'Fees require an approved currency');}
 });
 
-test('December 15 review retains approved dates, removes withdrawn milestones and uses Bali deadlines',()=>{
+test('owner-confirmed timetable retains milestone dates, withdrawn entries and Bali deadline policy',()=>{
  const planning=json('planning');const dates=json('dates');
  assert.equal(planning.sourceDocument,'AP_Biomech_2027_Daftar_Revisi_Website_dan_Submission_Guidelines-15122026.docx');assert.equal(planning.deadlineTimeZone,'Asia/Makassar');
  assert.equal(planning.deadlineLocalTime,'23:59');assert.equal(planning.deadlineUtcOffset,'+08:00');
@@ -58,21 +58,21 @@ test('December 15 review retains approved dates, removes withdrawn milestones an
  assert.equal(cutoff.toISOString(),'2027-05-23T15:59:00.000Z');
  assert.equal(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format(cutoff),'22:59');
  for(const [id,date] of Object.entries({'registration-open':'2027-01-18','abstracts-open':'2027-02-22','abstracts-close':'2027-05-23','early-bird':'2027-07-28'})){
-  const row=dates.find(row=>row.id===id);assert.equal(row.date,null);assert.equal(row.estimatedDate,date);
+  const row=dates.find(row=>row.id===id);assert.equal(row.date,date);assert.equal(row.estimatedDate,null);
  }
  const acceptance=dates.find(row=>row.id==='acceptance');assert.equal(acceptance.date,'2027-06-23');assert.equal(acceptance.estimatedDate,null);
  for(const id of ['keynotes-full','presenter-registration','keynotes-first','author-registration','programme','late-news-close','late-news-notification'])assert.ok(!dates.some(row=>row.id===id));
  const chronological=dates.map(row=>row.date||row.estimatedDate||conference.start.slice(0,10));assert.deepEqual(chronological,[...chronological].sort());
- for(const row of dates)if(row.id!=='acceptance')assert.equal(row.date,null);
+ for(const row of dates)if(row.id!=='conference')assert.ok(row.date);
  for(const [date,weekday] of [['2027-01-18',1],['2027-06-23',3]])assert.equal(new Date(date+'T12:00:00Z').getUTCDay(),weekday);
  assert.equal(conference.registrationOpen,false);assert.equal(json('registration-system').mode,'DEMO');
 });
 
-test('new international estimates use USD while Indonesian fees remain unconfirmed',()=>{
+test('confirmed international fees use USD while absent Indonesian fees remain unpublished',()=>{
  const fees=json('registration');
- assert.equal(fees.benchmark.currency,'USD');assert.equal(fees.currency,null);
+ assert.equal(fees.benchmark.currency,'USD');assert.equal(fees.currency,'USD');
  const full=fees.categories.find(row=>row.name==='International — Regular');
  const student=fees.categories.find(row=>row.name==='International — Student');
- assert.deepEqual([full.estimatedEarlyBird,full.estimatedRegular,student.estimatedEarlyBird,student.estimatedRegular],[500,600,300,350]);
- for(const row of fees.categories.filter(row=>row.name.startsWith('Indonesian')))assert.deepEqual([row.estimatedEarlyBird,row.estimatedRegular],[null,null]);
+ assert.deepEqual([full.earlyBird,full.regular,student.earlyBird,student.regular],[500,600,300,350]);
+ for(const row of fees.categories.filter(row=>row.name.startsWith('Indonesian')))assert.deepEqual([row.earlyBird,row.regular,row.estimatedEarlyBird,row.estimatedRegular],[null,null,null,null]);
 });

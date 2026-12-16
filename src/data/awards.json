@@ -1,13 +1,19 @@
 {
-  "approved": false,
+  "approved": true,
   "introduction": "AP Biomech 2027 recognizes outstanding research contributions and scientific presentations in biomechanics.",
   "proposedCategories": [
     "Best Oral Presentation",
     "Best Poster Presentation",
     "Best Extended Abstract"
   ],
-  "recognition": "Proposed recognition includes certificates and/or commemorative plaques, subject to committee confirmation.",
-  "note": "Further information regarding confirmed award categories, eligibility and selection criteria will be announced on this website.",
+  "recognition": "Recognition includes certificates and/or commemorative plaques.",
+  "note": "Eligibility and selection criteria will be published with the award announcements.",
   "yamaguchiUrl": "https://www.jsme.or.jp/conference/apbiomech/award.html",
-  "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx"
+  "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx",
+  "categories": [
+    "Best Oral Presentation",
+    "Best Poster Presentation",
+    "Best Extended Abstract"
+  ],
+  "ownerConfirmation": "Owner confirmed the existing populated conference content on 2026-12-16."
 }

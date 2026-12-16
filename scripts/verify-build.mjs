@@ -5,6 +5,7 @@ const root=path.resolve('dist');
 function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}
 const files=walk(root);const html=files.filter(file=>file.endsWith('.html'));const errors=[];
 const config=JSON.parse(readFileSync('src/data/conference.json','utf8'));
+const official=process.env.PUBLIC_SITE_MODE==='official'||config.launchStatus==='official';
 for(const file of html){
  const source=readFileSync(file,'utf8');
  if(!/<html[^>]*lang="en"/.test(source))errors.push(`${file}: missing English language attribute`);
@@ -13,8 +14,13 @@ for(const file of html){
  const eventJson=source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
  try { if(!eventJson||JSON.parse(eventJson).name!==config.name)errors.push(`${file}: inconsistent Event.name`); }
  catch { errors.push(`${file}: invalid Event structured data`); }
- if(config.launchStatus!=='official'&&!/name="robots" content="noindex, nofollow"/.test(source))errors.push(`${file}: missing preview noindex`);
- if(config.launchStatus!=='official'&&config.preview?.enabled&&!source.includes(config.preview.message))errors.push(`${file}: missing committee-review notification`);
+ if(!official&&!/name="robots" content="noindex, nofollow"/.test(source))errors.push(`${file}: missing preview noindex`);
+ if(!official&&config.preview?.enabled&&!source.includes(config.preview.message))errors.push(`${file}: missing committee-review notification`);
+ if(official){
+  if(!/name="robots" content="index, follow"/.test(source))errors.push(`${file}: missing production indexing metadata`);
+  if(source.includes(config.preview.message)||source.includes('Development preview'))errors.push(`${file}: preview banner in official build`);
+  for(const match of source.matchAll(/<(?:link rel="canonical"|meta property="og:url")[^>]*(?:href|content)="([^"]+)"/g))if(!match[1].startsWith(config.officialDomain+'/'))errors.push(`${file}: incorrect official origin`);
+ }
  for(const match of source.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)){
    const value=match[1];if(!value||/^(?:https?:|mailto:|tel:|data:|#)/.test(value))continue;
    for(const item of value.split(',')){

@@ -1,6 +1,6 @@
 {
-  "status": "draft",
-  "statusLabel": "Welcome message · committee preview",
+  "status": "confirmed",
+  "statusLabel": "Welcome message",
   "salutation": "Dear Colleagues and Friends,",
   "greeting": "Selamat datang! Welcome!",
   "paragraphs": [

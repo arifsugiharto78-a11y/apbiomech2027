@@ -1,6 +1,6 @@
 {
-  "approved": false,
-  "theme": null,
+  "approved": true,
+  "theme": "Advancing Biomechanics for an Intelligent, Innovative, and Inclusive Future",
   "sourceDocument": "04-theme-and-topics.md — From Poster",
   "items": [
     "Mechanobiology and Cellular Biomechanics",
@@ -15,5 +15,7 @@
   ],
   "proposedTheme": "Advancing Biomechanics for an Intelligent, Innovative, and Inclusive Future",
   "proposedThemeDescription": "AP Biomech 2027 aims to bring together researchers, engineers, clinicians, and industry professionals to advance biomechanics through intelligent technologies, innovative engineering solutions, and inclusive approaches. The conference provides a platform for scientific exchange and interdisciplinary collaboration to address current and future challenges in biomechanics and healthcare.",
-  "themeReviewSource": "Revisi_Website_AP_Biomech_2027v2.docx"
+  "themeReviewSource": "Revisi_Website_AP_Biomech_2027v2.docx",
+  "description": "AP Biomech 2027 aims to bring together researchers, engineers, clinicians, and industry professionals to advance biomechanics through intelligent technologies, innovative engineering solutions, and inclusive approaches. The conference provides a platform for scientific exchange and interdisciplinary collaboration to address current and future challenges in biomechanics and healthcare.",
+  "ownerConfirmation": "Owner confirmed the existing populated conference content on 2026-12-16."
 }

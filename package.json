@@ -13,7 +13,8 @@
     "test": "node scripts/prepare-registration.mjs && node --test tests/*.test.mjs",
     "verify": "node scripts/verify-build.mjs",
     "review:publication": "node scripts/review-publication.mjs",
-    "verify:poster": "node scripts/verify-poster.mjs"
+    "verify:poster": "node scripts/verify-poster.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs"
   },
   "dependencies": {
     "astro": "^5.16.0",

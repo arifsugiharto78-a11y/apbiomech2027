@@ -261,3 +261,7 @@ The owner subsequently selected AP Biomech2027updated.pdf as the design base. Th
 ## Latest poster correction
 
 The owner requested deletion of the theme heading and pending-approval line and retention of the original FTMD logo. publicity.json now sets showThemeHeading=false, showThemeStatus=false and useReferenceLogos=true. The generator retains the reference PDF's original APAB / ITB / FTMD raster streams and adds no university/faculty text block. The theme itself, conference identity, dates, venue, URL/QR, introduction and nine topic panels remain in the poster. Regenerate from the same source PDF. These are poster presentation choices and do not promote the editorial theme field to approved.
+
+## Owner-confirmed content and deployment profiles
+
+Populated dates are now stored in date, with estimatedDate cleared. International USD fees are stored in earlyBird/regular with estimate fields cleared; absent fees remain null. Topics/theme, populated welcome and award categories are confirmed. Do not restore historical proposal labels from earlier notes. Missing operational information is tracked in CONTENT_STATUS.md. The Cloudflare build uses PUBLIC_SITE_MODE=official through scripts/build-cloudflare.mjs; publication.ts applies that mode consistently to banners and robots metadata. No launch flag or DNS mutation is needed to prepare the independent release package. The default GitHub preview remains separate.

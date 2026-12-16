@@ -9,10 +9,10 @@
     "host": "Institut Teknologi Bandung",
     "faculty": "Faculty of Mechanical and Aerospace Engineering",
     "theme": "Advancing Biomechanics for an Intelligent, Innovative, and Inclusive Future",
-    "themeApproved": false,
+    "themeApproved": true,
     "themeHeading": "",
     "themeStatus": "",
-    "topicsStatus": "Proposed topics | Subject to Scientific Committee approval",
+    "topicsStatus": "",
     "websiteUrl": "https://apbiomech2027.org",
     "useReferenceLogos": true,
     "logos": [],
@@ -36,15 +36,15 @@
   "files": {
     "pdf": {
       "path": "downloads/ap-biomech-2027-poster-a3.pdf",
-      "sha256": "0df2724b210b4e8e0cc0c5cdc5db8de79490373d4e85dfa6853e73072600289d"
+      "sha256": "0c4f94dda698194fa208427bf38cdab95f1fc88e330f5f721dc12d5083a96e5c"
     },
     "jpeg": {
       "path": "downloads/ap-biomech-2027-poster-a3.jpg",
-      "sha256": "b193b2d08fa5f6bc16962f7f7bf2ca4697f58c7102d44608ff2301f32a3a9bfd"
+      "sha256": "91e2cc026e5841ec45e3f96ec926c0e1e920925ba2a480f8ec6591217253581a"
     },
     "preview": {
       "path": "images/publicity/ap-biomech-2027-poster-preview.jpg",
-      "sha256": "00792a757cbde40aa19ad687717179b0d96b2c728e470a795ccf7c80086edd68"
+      "sha256": "7c49068933354d21b036694abe858d67e4c09f2edf9c09a20fa769ce2fad3bc3"
     }
   },
   "sourceAssets": {}

@@ -8,5 +8,5 @@ export function formatDate(date: string) {
 const opening = dates.find(row => row.id === 'registration-open');
 export const registrationOpeningLabel = opening?.date || opening?.estimatedDate
   ? formatDate(opening.date || opening.estimatedDate!) : 'To be announced';
-export const registrationOpeningNotice = `Proposed registration opening: ${registrationOpeningLabel}`;
-export const registrationOpeningDetails = 'The proposed opening date awaits committee approval. Actual registration is not yet open.';
+export const registrationOpeningNotice = `Registration opens: ${registrationOpeningLabel}`;
+export const registrationOpeningDetails = 'Actual registration is not yet open.';

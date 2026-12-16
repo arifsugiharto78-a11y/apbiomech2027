@@ -1,74 +1,57 @@
-# Future migration to apbiomech2027.org
+# Cloudflare migration to apbiomech2027.org
 
-The domain is intended, not assumed purchased or owned. No CNAME file, registrar account, DNS change, or public deployment has been created by this project.
+The owner requested Cloudflare migration preparation on December 16, 2026 and confirmed the existing populated content. The GitHub demo remains at https://arifsugiharto78-a11y.github.io/apbiomech2027/. No Cloudflare deployment or DNS binding has been changed during preparation: the supplied dashboard requires sign-in.
 
-These steps require committee authorization. Check the current [GitHub custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and [domain verification documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) before applying DNS changes. Providers and settings can change.
+## Prepared build
 
-## 1. Purchase and establish ownership
+- Repository: https://github.com/arifsugiharto78-a11y/apbiomech2027
+- Branch: main; project root is the repository root.
+- Node: 24.
+- Build command: npm run build:cloudflare.
+- Deploy command for a Workers Git build: npx wrangler deploy.
+- Static output: dist.
+- Target origin: https://apbiomech2027.org; base path: /.
+- The build sets PUBLIC_SITE_MODE=official, removes preview banners and preview noindex, and generates official-domain canonicals, social metadata, structured data, sitemap and robots.txt.
+- No Cloudflare adapter or SSR is needed. wrangler.jsonc serves static assets and uses the custom 404 page.
+- Registration remains DEMO. Publishing the site does not enable collection, payments or CMT submission.
 
-After approval, check availability with a reputable registrar, register the domain under a committee-controlled account, and record responsibility for billing and renewals. Enable the registrar's recommended account security and renewal protections. Do not assume the desired name remains available. Keep payment and account credentials outside the repository.
+## Create the deployment from the supplied dashboard
 
-## 2. Verify ownership in GitHub
+1. Sign in to the Cloudflare account linked by the owner. Verify the selected account and the apbiomech2027.org zone before creating anything.
+2. Open Workers & Pages. Inspect existing projects first; reuse an intended existing conference project rather than creating a duplicate.
+3. For a new project, prefer Workers with a Git connection to the personal repository above. Limit any requested GitHub installation to this repository. The account owner should complete any new permission grant.
+4. Use the build/deploy settings above. Deploy first to the provided workers.dev address and inspect Home, direct nested routes, the custom 404, registration demo, fees and poster downloads.
+5. After the preview is verified, add apbiomech2027.org through the Worker's Domains & Routes / Custom Domain flow. Select the existing zone. Inspect any proposed record replacement; retain unrelated email and verification records. Do not change nameservers: DNS already returns Cloudflare nameservers.
+6. Verify the apex HTTPS certificate, all paths, assets and canonical metadata. Add www only after checking existing records, and redirect it to the apex through Cloudflare's supported redirect settings.
+7. Record the Worker/project name, preview URL, deployment/version and domain binding in this document after the dashboard work is complete.
 
-In the owning user/organization's GitHub settings, open Pages, add the domain, and copy the exact TXT record GitHub provides. Add that record at the authoritative DNS provider and complete verification after propagation. Retain the verification record. Verify before pointing DNS at GitHub to reduce domain-takeover risk. Instructions: [verify your custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
+## Prepared static upload alternative
 
-## 3. Configure GitHub Pages custom domain
+Run python scripts/package-cloudflare.py using the local Python runtime. It builds and verifies the root-domain version, then creates:
 
-At repository Settings → Pages, enter `apbiomech2027.org` in the custom-domain field. This project uses Actions deployment; do not add a premature CNAME file to the source. Follow the current Pages instructions for Actions-based deployments. Commit changes only if the current documented workflow specifically requires them.
+- output/cloudflare/apbiomech2027-site/ - static files only.
+- output/cloudflare/apbiomech2027-cloudflare-upload.zip - index.html at ZIP root.
+- output/cloudflare/release-manifest.json - per-file and archive SHA-256 hashes.
 
-## 4. Configure authoritative DNS
+The ZIP is compatible with Pages dashboard Direct Upload if that is the project type already in use. Pages Direct Upload cannot later be switched to Git integration in place; choose a Git project for automatic updates. Current Cloudflare guidance recommends Workers for new static sites. The static folder is also usable with Workers Static Assets through the prepared Wrangler config. Use the dashboard's actual available project flow after sign-in rather than assuming a specific existing project.
 
-For an apex domain, use the DNS-provider option supported by GitHub: ALIAS/ANAME to the GitHub Pages host if supported, or the documented GitHub A records. At implementation review, GitHub documents these IPv4 addresses:
+The archive excludes source code, Git history, node_modules, credentials, the editorial inbox and the private backend templates. Each static asset is checked against Cloudflare's 25 MiB asset limit. The content inventory is in CONTENT_STATUS.md and is copied beside the archive, not into the public site.
 
-```text
-185.199.108.153
-185.199.109.153
-185.199.110.153
-185.199.111.153
-```
+## DNS observed during preparation
 
-Use `@` as the apex record name according to the provider's UI. Confirm the addresses in the current GitHub documentation before applying them. If using IPv6, add only the currently documented GitHub AAAA records. Remove conflicting apex A/AAAA records associated with an old website while preserving unrelated email and verification records.
+The domain's nameservers are etienne.ns.cloudflare.com and karina.ns.cloudflare.com. No apex A answer was returned during the initial December 16 check. Account ownership, existing project bindings and remaining DNS records must be inspected in the authenticated dashboard before cutover. This observation does not claim a domain binding or certificate is already configured.
 
-For `www`, add a CNAME from `www` to `OWNER.github.io` (replace OWNER with the actual account/organization name). Do not include `/apbiomech2027/` or point the CNAME to a repository path. Do not use wildcard DNS records. GitHub can redirect between apex and www once both are correctly configured and one is selected as the Pages custom domain.
+## GitHub preview and rollback
 
-## 5. Change build configuration
+The default npm run build retains the GitHub origin and /apbiomech2027/ base, preview notice and noindex. npm run build:cloudflare creates the production-domain version in the same dist directory; the two builds are separate outputs. The packaging script copies the Cloudflare output into its own release folder before the local dist is restored for demo checks.
 
-Set repository Settings → Secrets and variables → Actions → **Variables**:
+The existing GitHub deployment is retained as a reference and fallback. Roll back Cloudflare through the previous verified deployment if needed. Do not point a domain at a deleted or unbound project, remove unrelated DNS/email records, or activate the registration backend as part of a hosting rollback.
 
-```text
-SITE_URL = https://apbiomech2027.org
-BASE_PATH = /
-```
+## Current official references
 
-Set central `launchStatus` to `"official"` only once the committee approves the public launch; confirm the intended `officialDomain` matches. For local production-equivalent verification, set the same environment variables in the shell. Example PowerShell:
+- Static Astro on Workers: https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/
+- Dashboard Git deployment: https://developers.cloudflare.com/workers/get-started/dashboard/
+- Workers custom domains: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+- Pages Direct Upload alternative: https://developers.cloudflare.com/pages/get-started/direct-upload/
 
-```powershell
-$env:SITE_URL = 'https://apbiomech2027.org'
-$env:BASE_PATH = '/'
-npm run check
-npm test
-npm run build
-npm run verify
-```
-
-Astro then regenerates all links, asset URLs, canonicals, Open Graph URLs, structured-data URLs, sitemap entries, and `robots.txt` using the new origin and base. No component redesign or route rewrites are required. `officialDomain` alone does not change build URLs; `SITE_URL` and `BASE_PATH` control them.
-
-## 6. Enable HTTPS
-
-Wait for GitHub's DNS check and certificate provisioning to complete, then enable **Enforce HTTPS** in Pages settings when available. Verify the certificate covers the configured hostname and both apex/www redirects. Do not bypass certificate warnings; resolve DNS or certificate provisioning first. Propagation and certificate issuance may take time.
-
-## 7. Verify after the authorized deployment
-
-- Visit the apex URL and www; confirm the intended canonical hostname and HTTPS redirects.
-- Test Home and all dropdown pages, direct nested-page refreshes, the custom 404, keyboard/mobile navigation, programme filters, disabled/active portals, and approved documents.
-- Confirm the original banner and optimized WebP both load, with no cropping or duplicated titles.
-- Inspect canonical, Open Graph, Event JSON-LD, robots, and sitemap URLs. Confirm they use the official domain and no repository subdirectory.
-- Check internal links, self-hosted fonts, portraits, sponsor logos, external CMT/registration destinations, and no browser-console errors.
-- Confirm the preview badge and noindex only disappear after approved launch. Run Lighthouse on the final artwork and production hosting.
-- Review search-engine indexing only after launch; noindex removal does not guarantee immediate indexing.
-
-## Rollback
-
-Participant registration is independent of the domain migration. Keep `src/data/registration-system.json` in DEMO during this stage. Internal form/privacy/terms links use `withBase`; the future Apps Script native POST endpoint is an absolute HTTPS URL and does not depend on the GitHub Pages path. Re-test Google redirects, new-tab acknowledgment and retained-entry retry on the actual domain before approved LIVE activation. Changing DNS or `launchStatus` does not activate registration. Disable an already deployed backend separately if rolling back collection.
-
-If migration fails, restore `SITE_URL` and `BASE_PATH` to the known GitHub Pages preview values and rebuild. Coordinate Pages custom-domain and DNS changes with the domain owner; do not leave DNS pointing to a removed/unverified Pages binding. Keep domain verification in place. Record the final configuration for the next committee maintainer.
+These instructions describe the prepared configuration. Cloudflare deployment remains pending dashboard sign-in and verification.

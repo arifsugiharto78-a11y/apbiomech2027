@@ -59,3 +59,11 @@ The active poster is now based on AP Biomech2027updated.pdf, as subsequently req
 ## Latest poster status and logo correction
 
 The regenerated PDF page text contains neither the theme heading nor pending-approval wording, and contains no separately typeset university or faculty text. The reference APAB / ITB / FTMD logo image streams were compared with the exported PDF and match exactly. The final single-page poster was rendered and visually inspected; QR decoding, clickable PDF website links, conference facts and all nine topic headings passed export validation.
+
+## Confirmed-content release and Cloudflare preparation
+
+- Owner confirmed populated content on December 16, 2026. Confirmed timetable values, USD international fees, theme/topics, welcome and award categories render without proposal labels. Missing data remains explicitly forthcoming; registration is DEMO.
+- Astro check and all 23 tests passed. Both production-domain and GitHub preview builds are verified separately. The Cloudflare release contains 39 HTML pages; the ZIP contains 137 static files. Canonicals, Open Graph URLs, Event metadata, links, sitemap and robots use the official root domain. Production preview banners are absent and indexing metadata is index/follow.
+- Browser checks at 1440 px and 390 px: no horizontal page overflow, correctly labelled confirmed fees and dates, nine topics and full theme without pending notices. The phone fee table scrolls inside its own region. Original website logos load; the full conference header stays on one line.
+- The poster was regenerated to match the confirmed topic status and its complete rendered page inspected; QR and PDF content validation passed.
+- DNS resolves Cloudflare nameservers, but no apex A/AAAA/CNAME or MX answer was returned; www CNAME lookup returned name-not-found. The authenticated dashboard has not been inspected because sign-in is required. Cloudflare deployment and domain cutover remain pending that sign-in.

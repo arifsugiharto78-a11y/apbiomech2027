@@ -1,20 +1,20 @@
 {
-  "currency": null,
+  "currency": "USD",
   "planningCurrency": "USD",
   "categories": [
     {
       "name": "International — Regular",
-      "earlyBird": null,
-      "regular": null,
-      "estimatedEarlyBird": 500,
-      "estimatedRegular": 600
+      "earlyBird": 500,
+      "regular": 600,
+      "estimatedEarlyBird": null,
+      "estimatedRegular": null
     },
     {
       "name": "International — Student",
-      "earlyBird": null,
-      "regular": null,
-      "estimatedEarlyBird": 300,
-      "estimatedRegular": 350
+      "earlyBird": 300,
+      "regular": 350,
+      "estimatedEarlyBird": null,
+      "estimatedRegular": null
     },
     {
       "name": "Indonesian — Regular",
@@ -43,7 +43,7 @@
     "sourceYear": 2027,
     "sourceDocument": "08-registration.md",
     "sourceUrl": null,
-    "note": "Provisional international fees from the supplied 2027 registration proposal are shown in USD. Indonesian participant and accompanying-person fees are to be announced. Final fees, taxes and payment arrangements require committee approval. Gala dinner admission follows the participant-category rules below."
+    "note": "International regular and student registration fees are shown in USD. Indonesian participant and accompanying-person fees will be announced. Payment instructions will be published separately. Gala dinner admission follows the participant-category rules below."
   },
   "previousPlanningReference": {
     "sourceYear": 2025,
@@ -62,5 +62,6 @@
     "student": "Student participant registration fees do not include admission to the conference gala dinner.",
     "scope": "These rules apply to international and Indonesian participants in both the early-bird and regular registration periods.",
     "pending": "Accompanying-person admission and any separate student gala dinner ticket option are to be announced."
-  }
+  },
+  "ownerConfirmation": "Owner confirmed the existing populated conference content on 2026-12-16."
 }

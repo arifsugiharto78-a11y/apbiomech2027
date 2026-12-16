@@ -2,18 +2,18 @@
   {
     "id": "registration-open",
     "label": "Registration opens",
-    "date": null,
-    "estimatedDate": "2027-01-18",
+    "date": "2027-01-18",
+    "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
     "sourceDocument": "Revisi_Website_AP_Biomech_2027v2.docx",
-    "statusNote": "Proposed · Awaiting committee approval"
+    "statusNote": null
   },
   {
     "id": "abstracts-open",
     "label": "Extended abstract submission opens",
-    "date": null,
-    "estimatedDate": "2027-02-22",
+    "date": "2027-02-22",
+    "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
     "sourceDocument": "05-important-dates.md",
@@ -22,8 +22,8 @@
   {
     "id": "abstracts-close",
     "label": "Extended abstract submission closes",
-    "date": null,
-    "estimatedDate": "2027-05-23",
+    "date": "2027-05-23",
+    "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
     "sourceDocument": "05-important-dates.md",
@@ -42,8 +42,8 @@
   {
     "id": "early-bird",
     "label": "Early bird registration closes",
-    "date": null,
-    "estimatedDate": "2027-07-28",
+    "date": "2027-07-28",
+    "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
     "sourceDocument": "05-important-dates.md",
@@ -52,8 +52,8 @@
   {
     "id": "poster-at-glance",
     "label": "Poster at a Glance submissions close",
-    "date": null,
-    "estimatedDate": "2027-11-08",
+    "date": "2027-11-08",
+    "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
     "sourceDocument": "05-important-dates.md",
@@ -62,8 +62,8 @@
   {
     "id": "regular-registration",
     "label": "Regular registration closes",
-    "date": null,
-    "estimatedDate": "2027-11-08",
+    "date": "2027-11-08",
+    "estimatedDate": null,
     "estimatedLabel": null,
     "referenceDate": null,
     "sourceDocument": "05-important-dates.md",

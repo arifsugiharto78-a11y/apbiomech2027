@@ -3,14 +3,15 @@ import conference from '../data/conference.json';
 import {navigation,routeOf} from '../data/navigation';
 import {withBase} from '../utils/url';
 import Icon from './Icon.astro';
+import {officialSite} from '../utils/publication';
 const current=Astro.url.pathname.replace(import.meta.env.BASE_URL,'').replace(/^\//,'');
 const logos=[...(conference.conferenceLogo ? [{name:'AP Biomech 2027 conference logo',image:conference.conferenceLogo,kind:'conference'}] : []),...conference.logos] as {name:string;image:string;url?:string;kind?:string}[];
 const brandName=conference.abbreviation.replace(/\s+\d{4}$/, '');
 const brandYear=conference.abbreviation.match(/\d{4}$/)?.[0] || '';
 ---
 <a href="#main-content" class="skip-link">Skip to content</a>
-{conference.launchStatus !== 'official' && conference.preview.enabled && <div class="committee-preview"><div class="container">{conference.preview.message}</div></div>}
-<div class="info-bar"><div class="container info-inner"><div class="info-facts"><span><Icon name="calendar" size={14}/>{conference.dateLabel}</span><span><Icon name="pin" size={14}/>{conference.location}</span>{conference.email && <a href={`mailto:${conference.email}`}>{conference.email}</a>}</div>{conference.launchStatus !== 'official' && <span class="preview-badge"><i></i>Development preview</span>}</div></div>
+{!officialSite && conference.preview.enabled && <div class="committee-preview"><div class="container">{conference.preview.message}</div></div>}
+<div class="info-bar"><div class="container info-inner"><div class="info-facts"><span><Icon name="calendar" size={14}/>{conference.dateLabel}</span><span><Icon name="pin" size={14}/>{conference.location}</span>{conference.email && <a href={`mailto:${conference.email}`}>{conference.email}</a>}</div>{!officialSite && <span class="preview-badge"><i></i>Development preview</span>}</div></div>
 <header class="site-header">
   <div class="container brand-row">
     <a class="wordmark" href={withBase('')} aria-label={`${conference.abbreviation} home`}><span>{brandName}<span class="wordmark-year">{brandYear}</span></span></a>

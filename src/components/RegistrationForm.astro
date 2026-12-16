@@ -23,7 +23,7 @@ const agreements=[
   <div class="notice"><strong>{demo?'Try the form with synthetic information only.':config.mode==='TEST'?'Test registration — synthetic information only.':'Complete your participant details.'}</strong><p>{demo?'This demonstration stays in this page. It sends no participant information and no emails. Use the sample details below or an email ending in @example.invalid.':config.mode==='TEST'?'Only committee-allowlisted test email addresses are accepted. Information is sent to a separate private test database.':'Your details will be sent to the committee’s approved private registration database.'}</p></div>
   {demo&&<p class="registration-opening-notice"><strong>{registrationOpeningNotice}</strong><br/>{registrationOpeningDetails} This demo does not record an official registration.</p>}
   <p>Fields marked * are required. A family name is optional for participants with a single-word name. Scientific abstracts are submitted separately through Microsoft CMT.</p>
-  <p class="registration-payment">Registration fees and payment arrangements will be announced once confirmed by the organizing committee.</p>
+  <p class="registration-payment">International registration fees are listed on the Registration page. Payment instructions will be published separately.</p>
   {demo&&<button type="button" class="button secondary" id="registration-sample">Fill synthetic example</button>}
 </section>
 <noscript><div class="notice"><strong>JavaScript is required to use this form.</strong><p>No details can be submitted from this page while JavaScript is disabled.</p></div></noscript>

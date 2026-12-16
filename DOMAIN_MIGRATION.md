@@ -1,6 +1,26 @@
 # Cloudflare migration to apbiomech2027.org
 
-The owner requested Cloudflare migration preparation on December 16, 2026 and confirmed the existing populated content. The GitHub demo remains at https://arifsugiharto78-a11y.github.io/apbiomech2027/. No Cloudflare deployment or DNS binding has been changed during preparation: the supplied dashboard requires sign-in.
+The owner confirmed existing populated content and requested migration on December 16, 2026. The official website is now live at https://apbiomech2027.org/. The GitHub demo remains at https://arifsugiharto78-a11y.github.io/apbiomech2027/.
+
+## Deployed release
+
+- Cloudflare account: the owner's personal account, matching the supplied dashboard.
+- Worker: apbiomech2027; static assets only, created through Upload your static files.
+- Release source: GitHub main at d605edd89083f97d199f67a3a8bd7f1afe520e29.
+- Version: 32bd1577, 100% Ready, deployed December 16, 2026 at 07:07:47 UTC.
+- Worker URL: https://apbiomech2027.arif-sugiharto78.workers.dev/.
+- Production custom domain: apbiomech2027.org, bound through the existing zone. Nameservers were retained; no www binding was added.
+- Universal SSL is active; Always Use HTTPS is enabled and HTTP returns 301 to HTTPS.
+- Live verification at 07:13 UTC: all 137 files (39 HTML pages and 98 assets) match the verified release bytes, including poster downloads, sitemap and robots. Missing routes return the custom 404 with status 404.
+- Registration remains DEMO and payments remain inactive.
+
+## Subsequent updates
+
+The repository remains the source of record. Continue committing and pushing each reviewed update to GitHub. The GitHub Actions demo deploys automatically; this Cloudflare project currently uses manual static uploads and is not connected to Git.
+
+For an official-site update, run the checks, regenerate affected poster exports when required, then run python scripts/package-cloudflare.py. In this existing Worker's deployment controls, upload the contents of output/cloudflare/apbiomech2027-site, with index.html at the upload root. Verify the official domain after deployment and record its version. Do not upload the default GitHub dist: it contains the project base and preview metadata.
+
+Automatic Cloudflare deployments can be configured later using the Git build settings below. Connecting GitHub requires the owner to approve a new repository access grant; no such grant was added for this deployment.
 
 ## Prepared build
 
@@ -15,7 +35,7 @@ The owner requested Cloudflare migration preparation on December 16, 2026 and co
 - No Cloudflare adapter or SSR is needed. wrangler.jsonc serves static assets and uses the custom 404 page.
 - Registration remains DEMO. Publishing the site does not enable collection, payments or CMT submission.
 
-## Create the deployment from the supplied dashboard
+## Git deployment reference settings
 
 1. Sign in to the Cloudflare account linked by the owner. Verify the selected account and the apbiomech2027.org zone before creating anything.
 2. Open Workers & Pages. Inspect existing projects first; reuse an intended existing conference project rather than creating a duplicate.
@@ -37,9 +57,9 @@ The ZIP is compatible with Pages dashboard Direct Upload if that is the project 
 
 The archive excludes source code, Git history, node_modules, credentials, the editorial inbox and the private backend templates. Each static asset is checked against Cloudflare's 25 MiB asset limit. The content inventory is in CONTENT_STATUS.md and is copied beside the archive, not into the public site.
 
-## DNS observed during preparation
+## DNS before migration
 
-The domain's nameservers are etienne.ns.cloudflare.com and karina.ns.cloudflare.com. No apex A answer was returned during the initial December 16 check. Account ownership, existing project bindings and remaining DNS records must be inspected in the authenticated dashboard before cutover. This observation does not claim a domain binding or certificate is already configured.
+The domain's nameservers are etienne.ns.cloudflare.com and karina.ns.cloudflare.com. No apex A answer was returned during the initial December 16 check. After sign-in, the account had no Workers or Pages projects. The static Worker was created, verified, and bound to the existing apex zone; the official HTTPS site is now verified live.
 
 ## GitHub preview and rollback
 
@@ -54,4 +74,4 @@ The existing GitHub deployment is retained as a reference and fallback. Roll bac
 - Workers custom domains: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 - Pages Direct Upload alternative: https://developers.cloudflare.com/pages/get-started/direct-upload/
 
-These instructions describe the prepared configuration. Cloudflare deployment remains pending dashboard sign-in and verification.
+The live release above supersedes earlier preparation-only status. Future content and backend activation remain separate decisions.

@@ -1,6 +1,6 @@
 # Verification and handoff
 
-Reviewed November 25, 2026. Status: committee demonstration published through the owner-authorized personal GitHub repository. The official domain remains inactive. See GitHub Actions for deployment status and the final handoff report for live verification.
+Current status, December 16, 2026: the official site is live at https://apbiomech2027.org/ on Cloudflare. The GitHub demonstration is retained. The dated sections below record earlier checks; the final deployment section supersedes their historical domain and approval status.
 
 ## Passed
 
@@ -66,4 +66,13 @@ The regenerated PDF page text contains neither the theme heading nor pending-app
 - Astro check and all 23 tests passed. Both production-domain and GitHub preview builds are verified separately. The Cloudflare release contains 39 HTML pages; the ZIP contains 137 static files. Canonicals, Open Graph URLs, Event metadata, links, sitemap and robots use the official root domain. Production preview banners are absent and indexing metadata is index/follow.
 - Browser checks at 1440 px and 390 px: no horizontal page overflow, correctly labelled confirmed fees and dates, nine topics and full theme without pending notices. The phone fee table scrolls inside its own region. Original website logos load; the full conference header stays on one line.
 - The poster was regenerated to match the confirmed topic status and its complete rendered page inspected; QR and PDF content validation passed.
-- DNS resolves Cloudflare nameservers, but no apex A/AAAA/CNAME or MX answer was returned; www CNAME lookup returned name-not-found. The authenticated dashboard has not been inspected because sign-in is required. Cloudflare deployment and domain cutover remain pending that sign-in.
+- Initial DNS checks returned Cloudflare nameservers with no website answer. The deployment section below records the subsequent authenticated migration.
+
+## Official Cloudflare deployment, December 16, 2026
+
+- Created static Worker apbiomech2027 through the supplied authenticated personal dashboard; no existing Workers or Pages projects were present. Version 32bd1577 is 100% Ready, deployed at 07:07:47 UTC from the verified release built at GitHub commit d605edd89083f97d199f67a3a8bd7f1afe520e29.
+- Verified the workers.dev site before binding apbiomech2027.org through the existing zone. The official homepage loads over HTTPS with its correct canonical, index/follow metadata, no preview banner, and no broken images.
+- Universal SSL is active. Enabled Always Use HTTPS and independently verified HTTP 301 to the HTTPS apex. No www binding or new GitHub access grant was added.
+- At 07:13 UTC, HTTP checks fetched all 137 release files: 39 HTML pages and 98 assets. Every response matched the packaged SHA-256 content, including PDF/JPEG poster downloads, fonts, scripts, sitemap and robots. Zero errors. A nonexistent nested route returns status 404 and the conference custom error page.
+- Default GitHub preview remains published through its existing Actions workflow. Official Cloudflare updates currently require a verified static upload; Git integration is not configured. See DOMAIN_MIGRATION.md.
+- Registration remains DEMO, with no live participant collection or payment processing.

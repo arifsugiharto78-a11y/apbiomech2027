@@ -40,7 +40,7 @@ Missing information is described as forthcoming; no missing person, price, conta
 
 ## Cloudflare migration state
 
-- The official site is live at https://apbiomech2027.org/ through Cloudflare Worker apbiomech2027, version 32bd1577. The existing zone is bound to production; HTTPS and the HTTP-to-HTTPS 301 redirect are verified.
-- All 137 release files match the live responses; 39 HTML pages, poster downloads and the custom 404 passed verification on December 16, 2026.
+- The official site is live at https://apbiomech2027.org/ through Cloudflare Worker apbiomech2027, version 1bd61f9f, updated December 23, 2026. The existing zone is bound to production; HTTPS and the HTTP-to-HTTPS 301 redirect are verified.
+- All 137 release files match the live responses; 39 HTML pages, synchronized eleven-topic poster downloads and the custom 404 passed verification on December 23, 2026.
 - A root-domain production folder and upload ZIP remain separate from the GitHub preview. GitHub remains the source of record; Cloudflare currently uses manual static uploads, with no Git integration grant added.
 - Registration remains DEMO; missing content in the table above still needs to be supplied. Hosting migration does not activate registration, payments or CMT.

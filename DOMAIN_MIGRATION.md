@@ -2,7 +2,14 @@
 
 The owner confirmed existing populated content and requested migration on December 16, 2026. The official website is now live at https://apbiomech2027.org/. The GitHub demo remains at https://arifsugiharto78-a11y.github.io/apbiomech2027/.
 
-## Deployed release
+## Current deployed release
+
+- Version: 1bd61f9f, 100% Ready, deployed December 23, 2026 at 06:56:03 UTC to the existing apbiomech2027 Worker and https://apbiomech2027.org/.
+- Release source: GitHub main at 840f2bbf78efc6ffd3a59751f5c240e94ccaf308. Applies AP_Biomech_2027_Daftar_Revisi_Website_20261217.docx: venue suffix removed, eleven exact topics, withdrawn Poster at a Glance deadline, and corrected desktop navigation spacing. PDF/JPEG poster downloads are synchronized.
+- Independent live verification at 06:56:55 UTC: all 137 static files match the packaged release, 39 HTML pages and 98 assets; custom missing-route 404 and HTTP-to-HTTPS 301 pass. Browser checks show eleven topics, no old venue suffix or withdrawn deadline, correct canonical, no broken images and no desktop horizontal overflow.
+- GitHub Actions run 51270567017 succeeded. The GitHub demo remains separate and registration stays DEMO. No domain, backend, payment or Git-integration settings changed for this update.
+
+## Initial deployment record
 
 - Cloudflare account: the owner's personal account, matching the supplied dashboard.
 - Worker: apbiomech2027; static assets only, created through Upload your static files.

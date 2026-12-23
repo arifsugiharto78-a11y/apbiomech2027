@@ -50,16 +50,6 @@
     "statusNote": null
   },
   {
-    "id": "poster-at-glance",
-    "label": "Poster at a Glance submissions close",
-    "date": "2027-11-08",
-    "estimatedDate": null,
-    "estimatedLabel": null,
-    "referenceDate": null,
-    "sourceDocument": "05-important-dates.md",
-    "statusNote": null
-  },
-  {
     "id": "regular-registration",
     "label": "Regular registration closes",
     "date": "2027-11-08",

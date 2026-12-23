@@ -4,7 +4,7 @@
     "abbreviation": "AP Biomech 2027",
     "dateLabel": "16-19 November 2027",
     "location": "Bali, Indonesia",
-    "venueName": "Nusa Dua Beach Hotel & Spa – Handwritten Collection",
+    "venueName": "Nusa Dua Beach Hotel & Spa",
     "venueShortName": "Nusa Dua Beach Hotel & Spa",
     "host": "Institut Teknologi Bandung",
     "faculty": "Faculty of Mechanical and Aerospace Engineering",
@@ -12,6 +12,19 @@
     "themeApproved": true,
     "themeHeading": "",
     "themeStatus": "",
+    "topics": [
+      "Mechanobiology and Cellular Biomechanics",
+      "Computational Biomechanics",
+      "Organ and Tissue Biomechanics",
+      "Fluid and Vascular Mechanics",
+      "Sports and Injury Biomechanics",
+      "Gait and Kinesiology",
+      "Biomaterials and Scaffolds",
+      "Medical Innovation, Devices, and Emerging Technology",
+      "Artificial Intelligence in Biomechanics",
+      "Orthopedics Biomechanics",
+      "Wearables and Sensors"
+    ],
     "topicsStatus": "",
     "websiteUrl": "https://apbiomech2027.org",
     "useReferenceLogos": true,
@@ -36,15 +49,15 @@
   "files": {
     "pdf": {
       "path": "downloads/ap-biomech-2027-poster-a3.pdf",
-      "sha256": "0c4f94dda698194fa208427bf38cdab95f1fc88e330f5f721dc12d5083a96e5c"
+      "sha256": "e46006fe4ea32325ffc043107afc8f66424ad919f90275b2662ab7b8579beda4"
     },
     "jpeg": {
       "path": "downloads/ap-biomech-2027-poster-a3.jpg",
-      "sha256": "91e2cc026e5841ec45e3f96ec926c0e1e920925ba2a480f8ec6591217253581a"
+      "sha256": "e98dd17eb7e6cafa6489c7e04a32cdcfd2bbbc2bba85feeeba86f6685c9ab8e9"
     },
     "preview": {
       "path": "images/publicity/ap-biomech-2027-poster-preview.jpg",
-      "sha256": "7c49068933354d21b036694abe858d67e4c09f2edf9c09a20fa769ce2fad3bc3"
+      "sha256": "815b13edaf3893d7e08e5ec017605099745a03ecdebe45903c004c5b755262c6"
     }
   },
   "sourceAssets": {}

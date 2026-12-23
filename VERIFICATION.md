@@ -76,3 +76,10 @@ The regenerated PDF page text contains neither the theme heading nor pending-app
 - At 07:13 UTC, HTTP checks fetched all 137 release files: 39 HTML pages and 98 assets. Every response matched the packaged SHA-256 content, including PDF/JPEG poster downloads, fonts, scripts, sitemap and robots. Zero errors. A nonexistent nested route returns status 404 and the conference custom error page.
 - Default GitHub preview remains published through its existing Actions workflow. Official Cloudflare updates currently require a verified static upload; Git integration is not configured. See DOMAIN_MIGRATION.md.
 - Registration remains DEMO, with no live participant collection or payment processing.
+
+## December 17 MoM revision, applied December 23, 2026
+
+- Read AP_Biomech_2027_Daftar_Revisi_Website_20261217.docx. All four requested revisions are applied: venue suffix removed, navigation spacing corrected, Poster at a Glance closing withdrawn, and the exact eleven topics published through shared data.
+- Astro check: 60 files, zero errors/warnings/hints. All 23 tests pass, including the withdrawn milestone check. GitHub build and static link/asset/metadata scans pass for 39 pages; publication inventory contains no private office documents or detected credentials.
+- Browser checks: 1200px and 1440px desktop, 768px tablet and 390px phone. No horizontal overflow. Desktop items no longer shrink under their labels; gaps measure 10px at 1200px and 14.8px at 1440px. ArrowDown opens the programme menu and focuses its first link; Escape closes it and restores toggle focus. The mobile topic page shows all eleven supplied headings and the shared conference name stays on one line.
+- Regenerated A3 PDF, 3508 x 4961 JPEG and thumbnail. All eleven exact headings and venue/name/date/theme text pass extraction checks, withdrawn topic names and venue suffix are absent, website QR independently decodes correctly, and the full Poppler-rendered page was visually inspected. The original reference photo, introduction and logo strip are retained; the topic grid now uses eleven numbered panels. posterFacts includes topic data to prevent stale downloads.

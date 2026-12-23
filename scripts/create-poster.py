@@ -132,7 +132,7 @@ def draw_qr(c, url, x, top, size):
 
 
 def create_pdf(facts, output, source):
-    """Revise selected fields while preserving the supplied photo/topic artwork."""
+    """Preserve the supplied photo and logos; synchronize the scientific topic grid."""
     global W, H
     target_w, target_h = A3
     document = fitz.open(source)
@@ -154,9 +154,14 @@ def create_pdf(facts, output, source):
     page.add_redact_annot(fitz.Rect(873,653,1109,657),fill=None,cross_out=False)
     page.apply_redactions(images=0,graphics=1,text=1)
 
+    # The December 17 review replaces nine topics with eleven. Remove the old
+    # searchable text and icon images before drawing the updated grid.
+    page.add_redact_annot(fitz.Rect(77,932,1116,1628),fill=(.035,.18,.32),cross_out=False)
+    page.apply_redactions(images=2,graphics=0,text=0)
+
     overlay = io.BytesIO()
     c = canvas.Canvas(overlay, pagesize=(W,H), pageCompression=1, invariant=1)
-    # New theme occupies the previously open sky; topic grid and introduction stay.
+    # New theme occupies the previously open sky; the introduction stays.
     theme_lines=lines(facts['theme'], 'Inter-Semibold', 29, 705)
     assert len(theme_lines) <= 3
     theme_top=52
@@ -189,7 +194,24 @@ def create_pdf(facts, output, source):
     right(facts['dateLabel'], 631, 36, 'Inter-Bold')
     right(facts['venueShortName'], 664, 23, 'Inter-Semibold')
     collection=facts['venueName'].replace(facts['venueShortName'],'',1).lstrip(' -\u2013')
-    right(f"{collection} | {facts['location']}", 692, 18)
+    right(' | '.join(part for part in [collection,facts['location']] if part), 692, 18)
+
+    label(c,'SCIENTIFIC TOPICS',98,961,white,18)
+    card_width,card_height,gap=326,142,18
+    for index,topic in enumerate(facts['topics']):
+        row,column=divmod(index,3)
+        # Center the final pair instead of leaving an isolated empty column.
+        offset=(card_width+gap)/2 if row==3 and len(facts['topics'])==11 else 0
+        x,top=98+column*(card_width+gap)+offset,982+row*(card_height+gap)
+        c.setFillColor(HexColor('#082B4D'))
+        c.setStrokeColor(HexColor('#8BC6D8'))
+        c.setLineWidth(1.5)
+        c.roundRect(x,H-top-card_height,card_width,card_height,14,fill=1,stroke=1)
+        text(c,f'{index+1:02d}',x+18,top+30,15,'Inter-Semibold',HexColor('#A6EEFA'),card_width-36)
+        topic_lines=lines(topic,'Inter-Semibold',21,card_width-36)
+        assert len(topic_lines)<=3, f'Topic heading too long: {topic}'
+        for line_index,line in enumerate(topic_lines):
+            text(c,line,x+18,top+64+line_index*27,21,'Inter-Semibold',white,card_width-36)
     if facts['topicsStatus']:
         text(c,facts['topicsStatus'],83.5,924,12.5,'Inter',white,1025)
 
@@ -245,8 +267,11 @@ def main():
     assert facts['location'] in extracted
     assert facts['venueName'].replace(facts['venueShortName'],'',1).lstrip(' -\u2013') in extracted
     assert 'AP BIOMECH 2027' not in extracted, 'Old title remains in PDF text.'
-    for heading in ['Mechanobiology & Cellular Biomechanics','Computational Biomechanics','Organ & Tissue Biomechanics','Fluid & Vascular Mechanics','Sports & Injury Biomechanics','Gait, Kinesiology & Wearables','Biomaterials & Scaffolds','Medical Innovation & Technology','AI, ML & Sensor Data']:
-        assert heading in extracted, f'Reference topic missing: {heading}'
+    for heading in facts['topics']:
+        assert plain(heading) in extracted, f'Current topic missing: {heading}'
+    assert 'Handwritten Collection' not in extracted
+    for old_heading in ['Gait, Kinesiology & Wearables','Medical Innovation & Technology','AI, ML & Sensor Data']:
+        assert old_heading not in extracted, f'Superseded topic remains: {old_heading}'
     if facts['themeStatus']:
         assert facts['themeStatus'] in extracted
     else:

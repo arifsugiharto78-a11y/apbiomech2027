@@ -6,7 +6,7 @@ summary: "Explore the conference theme, scientific topics, key dates and interna
 approved: true
 ---
 
-The 14th Asian-Pacific Conference on Biomechanics (AP Biomech 2027) takes place November 16-19, 2027, at Nusa Dua Beach Hotel & Spa - Handwritten Collection, Bali, Indonesia.
+The 14th Asian-Pacific Conference on Biomechanics (AP Biomech 2027) takes place November 16-19, 2027, at Nusa Dua Beach Hotel & Spa, Bali, Indonesia.
 
 The conference theme is **Advancing Biomechanics for an Intelligent, Innovative, and Inclusive Future**. The scientific topics span cellular and tissue biomechanics, computation, human movement, medical innovation and intelligent systems.
 

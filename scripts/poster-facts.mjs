@@ -15,6 +15,7 @@ export function posterFacts(){
     theme:t.theme||t.proposedTheme,themeApproved:!!t.theme,
     themeHeading:p.showThemeHeading?(t.theme?'Conference Theme':'Proposed Conference Theme'):'',
     themeStatus:p.showThemeStatus&&!t.theme?'Pending final approval from the Organizing Committee':'',
+    topics:t.items,
     topicsStatus:t.approved?'':'Proposed topics | Subject to Scientific Committee approval',
     websiteUrl:c[p.websiteSource],
     useReferenceLogos:p.useReferenceLogos===true,

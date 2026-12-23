@@ -100,3 +100,7 @@ The active poster follows the owner-supplied AP Biomech2027updated.pdf layout, r
 ## Confirmed content and Cloudflare preparation
 
 The owner confirmed populated conference content on December 16, 2026. The official website is live at https://apbiomech2027.org/ on Cloudflare Worker apbiomech2027. CONTENT_STATUS.md lists published facts and genuinely missing inputs. Run npm run build:cloudflare for the root-domain release; the default build still targets the separate GitHub preview. python scripts/package-cloudflare.py creates the static folder, upload ZIP and hash manifest in output/cloudflare. GitHub remains the source of record; Cloudflare currently requires manual static uploads. See DOMAIN_MIGRATION.md for deployment details and subsequent-update instructions. Registration and payments remain independently inactive.
+
+## December 17 revision applied December 23, 2026
+
+The current venue label is Nusa Dua Beach Hotel & Spa. The Poster at a Glance closing milestone is removed, while regular registration still closes November 8. The eleven topics follow the supplied December 17 MoM exactly, on the website and downloadable poster. Navigation uses explicit gaps and prevents label shrinkage at desktop widths. This revision supersedes the historical venue/topic descriptions above; the conference name, dates, theme, fees, original logos and DEMO registration safeguards are retained.

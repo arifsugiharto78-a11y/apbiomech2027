@@ -61,7 +61,7 @@ test('owner-confirmed timetable retains milestone dates, withdrawn entries and B
   const row=dates.find(row=>row.id===id);assert.equal(row.date,date);assert.equal(row.estimatedDate,null);
  }
  const acceptance=dates.find(row=>row.id==='acceptance');assert.equal(acceptance.date,'2027-06-23');assert.equal(acceptance.estimatedDate,null);
- for(const id of ['keynotes-full','presenter-registration','keynotes-first','author-registration','programme','late-news-close','late-news-notification'])assert.ok(!dates.some(row=>row.id===id));
+ for(const id of ['poster-at-glance','keynotes-full','presenter-registration','keynotes-first','author-registration','programme','late-news-close','late-news-notification'])assert.ok(!dates.some(row=>row.id===id));
  const chronological=dates.map(row=>row.date||row.estimatedDate||conference.start.slice(0,10));assert.deepEqual(chronological,[...chronological].sort());
  for(const row of dates)if(row.id!=='conference')assert.ok(row.date);
  for(const [date,weekday] of [['2027-01-18',1],['2027-06-23',3]])assert.equal(new Date(date+'T12:00:00Z').getUTCDay(),weekday);

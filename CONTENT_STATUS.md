@@ -6,10 +6,10 @@ The owner confirmed the existing populated content on December 16, 2026. The the
 
 - The 14th Asian-Pacific Conference on Biomechanics; AP Biomech 2027.
 - November 16-19, 2027, Bali, Indonesia.
-- Nusa Dua Beach Hotel & Spa - Handwritten Collection.
+- Nusa Dua Beach Hotel & Spa.
 - Theme: Advancing Biomechanics for an Intelligent, Innovative, and Inclusive Future.
-- Nine scientific topics, as supplied.
-- Registration opening January 18; abstracts open February 22 and close May 23; acceptance notifications June 23; early bird closing July 28; Poster at a Glance and regular registration closing November 8, 2027. All deadlines: 23:59 WITA (UTC+8).
+- Eleven scientific topics, as supplied in the December 17 revision.
+- Registration opening January 18; abstracts open February 22 and close May 23; acceptance notifications June 23; early bird closing July 28; regular registration closing November 8, 2027. All deadlines: 23:59 WITA (UTC+8). The Poster at a Glance deadline was withdrawn in the December 17 revision.
 - International Regular: USD 500 early bird / USD 600 regular. International Student: USD 300 / USD 350.
 - Regular gala dinner admission included; student admission excluded.
 - Conference Chair: Professor Andi Isra Mahyuddin; published welcome message and photograph.
